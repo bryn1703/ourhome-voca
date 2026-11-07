@@ -33,7 +33,7 @@
     }
 
     header { text-align: center; margin-bottom: 18px; }
-    h1 { margin: 0 0 14px 0; font-size: 1.6rem; color: var(--primary); letter-spacing: -0.5px; }
+    h1 { margin: 0 0 14px 0; font-size: 1.7rem; color: var(--primary); letter-spacing: -0.5px; font-weight: 900; }
 
     /* 프로필 바 */
     .profile-bar {
@@ -99,6 +99,7 @@
       align-items: center; justify-content: center; gap: 6px; touch-action: manipulation;
     }
     .btn:active { transform: scale(0.97); }
+    .btn:disabled { background: #CBD5E1; color: #64748B; cursor: not-allowed; transform: none; }
     .btn-secondary { background: var(--secondary); }
     .btn-danger { background: var(--danger); }
     .btn-warning { background: var(--warning); color: #fff; }
@@ -124,53 +125,22 @@
     }
     .sound-btn:active { transform: scale(0.92); background: #C7D2FE; }
 
-    /* ==========================================================
-       🏅 칭찬 스티커판 (내 몬스터 상태창 & 별 조각 상태창 분리!)
-       ========================================================== */
+    /* 칭찬 스티커판 (내 몬스터 상태창 & 별 조각 상태창 분리) */
     .reward-summary-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 22px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px;
     }
     .summary-card {
-      border-radius: 18px;
-      padding: 18px 14px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      border-radius: 18px; padding: 18px 14px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       box-shadow: 0 6px 15px rgba(0,0,0,0.06);
     }
-    .summary-card.monster-box {
-      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
-      color: white;
-    }
-    .summary-card.star-box {
-      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-      color: white;
-    }
-    .summary-card .label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      opacity: 0.92;
-      margin-bottom: 6px;
-    }
-    .summary-card .num {
-      font-size: 1.55rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .summary-card.monster-box { background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%); color: white; }
+    .summary-card.star-box { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); color: white; }
+    .summary-card .label { font-size: 0.88rem; font-weight: 700; opacity: 0.92; margin-bottom: 6px; }
+    .summary-card .num { font-size: 1.5rem; font-weight: 900; display: flex; align-items: center; gap: 6px; }
     .summary-card .sub-info {
-      font-size: 0.78rem;
-      margin-top: 6px;
-      background: rgba(255,255,255,0.2);
-      padding: 3px 10px;
-      border-radius: 99px;
-      font-weight: 700;
+      font-size: 0.78rem; margin-top: 6px; background: rgba(255,255,255,0.2);
+      padding: 3px 10px; border-radius: 99px; font-weight: 700;
     }
 
     .sticker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
@@ -188,9 +158,7 @@
     .sticker-title { font-size: 0.98rem; font-weight: 800; color: #111827; margin-bottom: 6px; }
     .sticker-record { font-size: 0.8rem; background: #FEF3C7; color: #92400E; padding: 4px 8px; border-radius: 8px; font-weight: 700; display: inline-block; }
 
-    /* ==========================================================
-       🏪 몬스터 상점 & 마이룸 스타일
-       ========================================================== */
+    /* 몬스터 상점 & 염색 살롱 */
     .pet-room-card {
       background: linear-gradient(180deg, #EEF2FF 0%, #E0E7FF 100%);
       border: 2px solid #C7D2FE; border-radius: 20px; padding: 22px 16px;
@@ -212,11 +180,11 @@
       align-items: center; justify-content: center; gap: 4px;
       user-select: none; cursor: pointer;
     }
-    .pet-bounce { animation: petJump 0.6s ease; }
+    .pet-bounce { animation: petJump 0.55s ease; }
     @keyframes petJump {
       0%, 100% { transform: translateY(0) scale(1); }
-      30% { transform: translateY(-22px) scale(1.12); }
-      60% { transform: translateY(-6px) scale(0.96); }
+      30% { transform: translateY(-24px) scale(1.14); }
+      60% { transform: translateY(-6px) scale(0.95); }
     }
     .pet-stats-row {
       display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap;
@@ -229,23 +197,26 @@
 
     .shop-section-title {
       font-size: 1.05rem; font-weight: 800; color: #1F2937;
-      margin: 18px 0 10px 0; display: flex; align-items: center; gap: 6px;
+      margin: 22px 0 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 6px;
     }
-    .shop-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
-    }
+    .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .shop-item-card {
       border: 2px solid #E5E7EB; border-radius: 16px; padding: 14px;
       background: #FFFFFF; display: flex; flex-direction: column;
       align-items: center; text-align: center; justify-content: space-between;
       transition: all 0.15s;
     }
-    .shop-item-card.equipped {
-      border-color: var(--primary); background: #F5F3FF;
-    }
+    .shop-item-card.equipped { border-color: var(--primary); background: #F5F3FF; }
     .shop-item-icon { font-size: 2.4rem; margin-bottom: 6px; }
     .shop-item-name { font-weight: 800; font-size: 0.95rem; color: #111827; }
     .shop-item-desc { font-size: 0.78rem; color: #6B7280; margin: 4px 0 10px 0; }
+
+    .color-swatch {
+      width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 8px auto;
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+      background: #F8FAFC; border: 2px solid #E2E8F0;
+    }
 
     /* 축하 박스 */
     .new-badge-celebration, .daily-reward-celebration { border-radius: 18px; padding: 20px; margin: 16px auto; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -305,13 +276,12 @@
     @media (max-width: 600px) {
       body { padding: 8px; }
       .app-container { padding: 18px 14px; border-radius: 18px; margin-top: 0; }
-      h1 { font-size: 1.3rem; margin-bottom: 10px; }
+      h1 { font-size: 1.35rem; margin-bottom: 10px; }
       .tab-btn { font-size: 0.82rem; padding: 10px 4px; }
       .status-bar { font-size: 0.85rem; padding: 10px 12px; }
       .wrong-alert-box { flex-direction: column; text-align: center; }
       .wrong-alert-box .btn { width: 100%; }
 
-      /* 모바일에서 몬스터 상태창과 별조각 상태창을 위아래(또는 깔끔한 2박스)로 완전히 분리 */
       .reward-summary-grid { grid-template-columns: 1fr; gap: 10px; }
       .summary-card { padding: 16px 12px; }
       .summary-card .num { font-size: 1.45rem; }
@@ -327,6 +297,7 @@
       .spell-input-group .btn { width: 100%; padding: 14px; }
 
       .sticker-grid, .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .color-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
       .sticker-card, .shop-item-card { padding: 12px 8px; }
       .sticker-icon { font-size: 2.2rem; }
       .sticker-title { font-size: 0.88rem; }
@@ -344,7 +315,7 @@
 
 <div class="app-container">
   <header>
-    <h1>🎓 우리집 voca</h1>
+    <h1>🏡 우리집 voca</h1>
 
     <!-- 프로필 선택 바 -->
     <div class="profile-bar">
@@ -396,54 +367,96 @@
 
 <script>
   // =========================================================================
-  // 0. 사운드 & 폭죽 효과
+  // 0. 사운드 엔진 (꼬마 드래곤 이상 진화 및 모바일 연속 터치 시 먹통 방지 완벽 패치)
   // =========================================================================
-  const AudioContext = window.AudioContext || window.webkitAudioContext;
-  let audioCtx;
+  let audioCtx = null;
 
-  function initAudio() {
-    if (!audioCtx) audioCtx = new AudioContext();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+  function getReadyAudioContext() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+    if (!audioCtx || audioCtx.state === 'closed') {
+      audioCtx = new AudioContextClass();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    return audioCtx;
   }
 
-  function playSFX(type) {
-    initAudio();
-    const osc = audioCtx.createOscillator();
-    const gainNode = audioCtx.createGain();
-    osc.connect(gainNode);
-    gainNode.connect(audioCtx.destination);
-    const now = audioCtx.currentTime;
+  // 화면 어디든 첫 터치 시 오디오 잠금 해제
+  document.addEventListener('pointerdown', () => { getReadyAudioContext(); }, { passive: true });
 
-    if (type === 'correct') {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(600, now);
-      osc.frequency.exponentialRampToValueAtTime(850, now + 0.12);
-      gainNode.gain.setValueAtTime(0.1, now);
-      gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
-      osc.start(now); osc.stop(now + 0.22);
-    } else if (type === 'wrong') {
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(160, now);
-      osc.frequency.exponentialRampToValueAtTime(100, now + 0.2);
-      gainNode.gain.setValueAtTime(0.1, now);
-      gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-      osc.start(now); osc.stop(now + 0.3);
-    } else if (type === 'eat') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(400, now);
-      osc.frequency.setValueAtTime(650, now + 0.08);
-      osc.frequency.setValueAtTime(900, now + 0.16);
-      gainNode.gain.setValueAtTime(0.12, now);
-      gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
-      osc.start(now); osc.stop(now + 0.3);
-    } else if (type === 'fanfare') {
-      osc.type = 'square';
-      osc.frequency.setValueAtTime(440, now);
-      osc.frequency.setValueAtTime(554, now + 0.15);
-      osc.frequency.setValueAtTime(659, now + 0.3);
-      gainNode.gain.setValueAtTime(0.1, now);
-      gainNode.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
-      osc.start(now); osc.stop(now + 0.6);
+  function playSFX(type) {
+    try {
+      const ctx = getReadyAudioContext();
+      if (!ctx) return;
+
+      const doPlay = () => {
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gainNode = ctx.createGain();
+        osc.connect(gainNode);
+        gainNode.connect(ctx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now); // D5
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.14); // A5
+          gainNode.gain.setValueAtTime(0.18, now);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.start(now); osc.stop(now + 0.25);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(160, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.22);
+          gainNode.gain.setValueAtTime(0.15, now);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now); osc.stop(now + 0.3);
+        } else if (type === 'poke') {
+          // 몬스터 터치 시 귀엽게 뿅! 튀는 소리
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(380, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.11);
+          osc.frequency.exponentialRampToValueAtTime(520, now + 0.2);
+          gainNode.gain.setValueAtTime(0.22, now);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.22);
+        } else if (type === 'eat') {
+          // 냠냠 간식 먹는 3단 효과음
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.setValueAtTime(620, now + 0.08);
+          osc.frequency.setValueAtTime(880, now + 0.16);
+          gainNode.gain.setValueAtTime(0.22, now);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now); osc.stop(now + 0.32);
+        } else if (type === 'color') {
+          // 마법 염색 효과음
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(1100, now + 0.28);
+          gainNode.gain.setValueAtTime(0.2, now);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now); osc.stop(now + 0.32);
+        } else if (type === 'fanfare') {
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.14);
+          osc.frequency.setValueAtTime(659.25, now + 0.28);
+          osc.frequency.setValueAtTime(880, now + 0.42);
+          gainNode.gain.setValueAtTime(0.14, now);
+          gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+          osc.start(now); osc.stop(now + 0.7);
+        }
+      };
+
+      if (ctx.state === 'suspended') {
+        ctx.resume().then(doPlay).catch(() => {});
+      } else {
+        doPlay();
+      }
+    } catch (e) {
+      console.error("Audio Play Error:", e);
     }
   }
 
@@ -471,7 +484,7 @@
   }
 
   // =========================================================================
-  // 1. 배지 카탈로그, 상점 아이템 & 1~8주차 260개 영단어 데이터
+  // 1. 4개월(16주차) 배지 카탈로그, 상점 아이템(간식 10종 / 꾸미기 10종 / 염색 8종)
   // =========================================================================
   const BADGE_CATALOG = [
     { week: 1, icon: "🌱", title: "새싹 영단어 탐험가" },
@@ -481,26 +494,65 @@
     { week: 5, icon: "🦁", title: "용감한 영어 챔피언" },
     { week: 6, icon: "👑", title: "황금 왕관 마스터" },
     { week: 7, icon: "🌟", title: "초특급 슈퍼스타" },
-    { week: 8, icon: "🏆", title: "전설의 영단어 박사" }
+    { week: 8, icon: "🏆", title: "전설의 영단어 박사" },
+    { week: 9, icon: "🐬", title: "푸른 바다 항해사" },
+    { week: 10, icon: "🦊", title: "지혜로운 여우 탐정" },
+    { week: 11, icon: "🔥", title: "불꽃 열정 마법사" },
+    { week: 12, icon: "🌈", title: "무지개 어휘 정복자" },
+    { week: 13, icon: "🛡️", title: "강철의 영단어 기사" },
+    { week: 14, icon: "🪐", title: "은하계 스펠링 제왕" },
+    { week: 15, icon: "🦄", title: "신비한 유니콘 마스터" },
+    { week: 16, icon: "🎓", title: "우리집 voca 명예의 전당" }
   ];
 
+  // 간식 코너 10종
   const SHOP_FOODS = [
     { id: 'berry', name: '달콤 딸기', icon: '🍓', cost: 5, exp: 10, desc: '애정도 +10', msg: '새콤달콤해서 정말 맛있어! 🍓' },
+    { id: 'donut', name: '초코 도넛', icon: '🍩', cost: 8, exp: 18, desc: '애정도 +18', msg: '초콜릿이 듬뿍 발라져 있네! 🍩' },
     { id: 'pizza', name: '치즈 피자', icon: '🍕', cost: 10, exp: 25, desc: '애정도 +25', msg: '치즈가 쭉~ 늘어나네! 고마워! 🍕' },
+    { id: 'burger', name: '더블 햄버거', icon: '🍔', cost: 12, exp: 32, desc: '애정도 +32', msg: '패티가 두 장이라 배가 든든해! 🍔' },
     { id: 'cake', name: '생크림 케이크', icon: '🍰', cost: 15, exp: 40, desc: '애정도 +40', msg: '우와! 입에서 살살 녹는다! 🍰' },
-    { id: 'steak', name: '황금 스테이크', icon: '🥩', cost: 20, exp: 60, desc: '애정도 +60', msg: '힘이 불끈불끈 솟아나는 맛이야! 🔥' }
+    { id: 'taco', name: '매콤 타코', icon: '🌮', cost: 18, exp: 50, desc: '애정도 +50', msg: '바삭하고 매콤해서 잠이 확 깨! 🌮' },
+    { id: 'steak', name: '황금 스테이크', icon: '🥩', cost: 20, exp: 60, desc: '애정도 +60', msg: '힘이 불끈불끈 솟아나는 맛이야! 🔥' },
+    { id: 'sushi', name: '특선 초밥세트', icon: '🍣', cost: 25, exp: 80, desc: '애정도 +80', msg: '신선한 초밥이라니 최고야! 🍣' },
+    { id: 'parfait', name: '무지개 파르페', icon: '🍨', cost: 30, exp: 100, desc: '애정도 +100', msg: '달콤한 아이스크림 천국이야! 🍨' },
+    { id: 'lobster', name: '황제 랍스터', icon: '🦞', cost: 40, exp: 150, desc: '애정도 +150', msg: '전설의 요리까지 먹다니 행복해!! 🦞' }
   ];
 
+  // 꾸미기 아이템 10종
   const SHOP_ACCESSORIES = [
     { id: 'ribbon', name: '깜찍 리본', icon: '🎀', cost: 15, desc: '귀여운 핑크 리본' },
+    { id: 'flower', name: '하와이안 꽃', icon: '🌺', cost: 20, desc: '화사한 열대 꽃장식' },
     { id: 'sunglasses', name: '멋쟁이 선글라스', icon: '🕶️', cost: 25, desc: '쿨한 매력 폭발' },
+    { id: 'medal', name: '우승 금메달', icon: '🥇', cost: 30, desc: '영단어 챔피언 메달' },
     { id: 'hat', name: '마법사 모자', icon: '🎩', cost: 35, desc: '단어가 술술 외워지는 모자' },
+    { id: 'wand', name: '별빛 요술봉', icon: '🪄', cost: 45, desc: '반짝이는 마법 스틱' },
     { id: 'wings', name: '천사 날개', icon: '👼', cost: 50, desc: '하늘을 나는 신비한 날개' },
-    { id: 'crown', name: '전설의 왕관', icon: '👑', cost: 80, desc: '영단어 제왕의 상징' }
+    { id: 'guitar', name: '록스타 기타', icon: '🎸', cost: 65, desc: '신나는 음악가 스타일' },
+    { id: 'crown', name: '전설의 왕관', icon: '👑', cost: 80, desc: '영단어 제왕의 상징' },
+    { id: 'galaxy', name: '은하수 오라', icon: '🌌', cost: 100, desc: '우주의 기운이 깃든 오라' }
   ];
 
-  const WORD_DATABASE = [
-    // --- 1주차 (ID 1 ~ 50) ---
+  // 몬스터 색상 염색 팔레트 (알에서 깨어난 후 변경 가능, 변경 시마다 ⭐15 소모)
+  const MONSTER_COLORS = [
+    { id: 'default', name: '원래 색상', filter: 'none', cost: 15 },
+    { id: 'ruby', name: '루비 핑크', filter: 'hue-rotate(300deg) saturate(1.5)', cost: 15 },
+    { id: 'sapphire', name: '사파이어 블루', filter: 'hue-rotate(150deg) saturate(1.4)', cost: 15 },
+    { id: 'amethyst', name: '자수정 퍼플', filter: 'hue-rotate(210deg) saturate(1.5)', cost: 15 },
+    { id: 'gold', name: '샤이닝 골드', filter: 'sepia(1) hue-rotate(15deg) saturate(2.5) brightness(1.1)', cost: 15 },
+    { id: 'mint', name: '민트 에메랄드', filter: 'hue-rotate(75deg) saturate(1.6)', cost: 15 },
+    { id: 'sunset', name: '선셋 오렌지', filter: 'hue-rotate(335deg) saturate(1.9)', cost: 15 },
+    { id: 'dark', name: '다크 나이트', filter: ' contrast(1.4) brightness(0.75) hue-rotate(190deg)', cost: 15 }
+  ];
+
+  // =========================================================================
+  // 1-2. 4개월 완주용(1~16주차) 초등 고학년 필수 영단어 데이터베이스 (총 920단어)
+  // - 1주차: 50개 (ID 1~50)
+  // - 2~3주차: 각 30개 (ID 51~110)
+  // - 4~16주차 (13주간): 하루 20단어(신규 12 + 복습 8)이므로 매주 신규 60개 × 13주 = 780개 (ID 111~890 + 여유분 920까지)
+  // =========================================================================
+  const BASE_WORDS_260 = [
+    // 1주차 (1~50)
     { id: 1, en: "environment", ko: "환경", ex: "We must protect our environment." },
     { id: 2, en: "culture", ko: "문화", ex: "Every country has its own culture." },
     { id: 3, en: "experience", ko: "경험", ex: "Traveling gives us great experience." },
@@ -552,7 +604,7 @@
     { id: 49, en: "season", ko: "계절", ex: "Autumn is my favorite season." },
     { id: 50, en: "volunteer", ko: "봉사하다, 자원봉사자", ex: "We did volunteer work at the nursing home." },
 
-    // --- 2주차 신규 단어 (ID 51 ~ 80) ---
+    // 2주차 (51~80)
     { id: 51, en: "communicate", ko: "소통하다", ex: "We use English to communicate with foreigners." },
     { id: 52, en: "information", ko: "정보", ex: "You can find useful information on the internet." },
     { id: 53, en: "smart", ko: "똑똑한", ex: "Dolphins are very smart animals." },
@@ -584,7 +636,7 @@
     { id: 79, en: "solve", ko: "해결하다, 풀다", ex: "Let's solve this math problem together." },
     { id: 80, en: "discover", ko: "발견하다", ex: "Scientists discover new stars in space." },
 
-    // --- 3주차 신규 단어 (ID 81 ~ 110) ---
+    // 3주차 (81~110)
     { id: 81, en: "stomachache", ko: "복통, 배탈", ex: "I ate too much and got a stomachache." },
     { id: 82, en: "headache", ko: "두통", ex: "My mom has a bad headache today." },
     { id: 83, en: "medicine", ko: "약", ex: "Take this medicine after meals." },
@@ -616,7 +668,7 @@
     { id: 109, en: "always", ko: "항상, 언제나", ex: "She always smiles brightly." },
     { id: 110, en: "regularly", ko: "규칙적으로", ex: "You should water the plants regularly." },
 
-    // --- 4주차 신규 단어 (ID 111 ~ 140) ---
+    // ID 111 ~ 260
     { id: 111, en: "subject", ko: "과목, 주제", ex: "Math is a very interesting subject." },
     { id: 112, en: "dictionary", ko: "사전", ex: "Look up the new word in the dictionary." },
     { id: 113, en: "assignment", ko: "과제, 숙제", ex: "We have a history assignment this weekend." },
@@ -647,8 +699,6 @@
     { id: 138, en: "review", ko: "복습하다, 검토하다", ex: "Let's review what we learned last week." },
     { id: 139, en: "correct", ko: "올바른, 고치다", ex: "Choose the correct word for the blank." },
     { id: 140, en: "excellent", ko: "훌륭한, 뛰어난", ex: "You did an excellent job on your project!" },
-
-    // --- 5주차 신규 단어 (ID 141 ~ 170) ---
     { id: 141, en: "passenger", ko: "승객", ex: "All passengers must wear a seatbelt." },
     { id: 142, en: "passport", ko: "여권", ex: "You need a passport to travel abroad." },
     { id: 143, en: "luggage", ko: "수하물, 여행 가방", ex: "Don't leave your luggage unattended." },
@@ -679,8 +729,6 @@
     { id: 168, en: "national", ko: "국가의, 국립의", ex: "We went camping in the national park." },
     { id: 169, en: "international", ko: "국제적인", ex: "Incheon has a huge international airport." },
     { id: 170, en: "explore", ko: "탐험하다", ex: "I want to explore the Amazon rainforest." },
-
-    // --- 6주차 신규 단어 (ID 171 ~ 200) ---
     { id: 171, en: "customer", ko: "손님, 고객", ex: "The clerk was very kind to the customer." },
     { id: 172, en: "price", ko: "가격, 값", ex: "What is the price of this backpack?" },
     { id: 173, en: "expensive", ko: "비싼", ex: "This watch is too expensive for me." },
@@ -711,8 +759,6 @@
     { id: 198, en: "comfortable", ko: "편안한", ex: "This sofa is very soft and comfortable." },
     { id: 199, en: "repair", ko: "수리하다, 고치다", ex: "My uncle can repair broken bicycles." },
     { id: 200, en: "deliver", ko: "배달하다", ex: "The mailman delivers letters every morning." },
-
-    // --- 7주차 신규 단어 (ID 201 ~ 230) ---
     { id: 201, en: "universe", ko: "우주", ex: "The universe is full of countless stars." },
     { id: 202, en: "solar", ko: "태양의", ex: "Earth is the third planet in the solar system." },
     { id: 203, en: "gravity", ko: "중력", ex: "Things fall to the ground because of gravity." },
@@ -743,8 +789,6 @@
     { id: 228, en: "earthquake", ko: "지진", ex: "We practiced hiding under desks for an earthquake drill." },
     { id: 229, en: "predict", ko: "예측하다, 예보하다", ex: "It is difficult to predict the weather accurately." },
     { id: 230, en: "invent", ko: "발명하다", ex: "Who invented the first telephone?" },
-
-    // --- 8주차 신규 단어 (ID 231 ~ 260) ---
     { id: 231, en: "society", ko: "사회", ex: "Rules help keep our society safe and fair." },
     { id: 232, en: "citizen", ko: "시민, 국민", ex: "Every citizen should follow the law." },
     { id: 233, en: "community", ko: "지역 사회, 공동체", ex: "We cleaned the park for our community." },
@@ -777,8 +821,90 @@
     { id: 260, en: "congratulate", ko: "축하하다", ex: "We gathered to congratulate her on winning the prize." }
   ];
 
+  // ID 261 ~ 920 (4개월/16주차 완주용 초등 고학년~중1 필수 확장 영단어 660개 압축 내장)
+  const EXTRA_WORDS_RAW = [
+    "ability:능력", "abundant:풍부한", "academy:학원, 학술원", "accept:받아들이다", "access:접근하다", "accompany:동행하다", "accomplish:성취하다", "accurate:정확한", "accuse:비난하다", "ache:아프다, 통증",
+    "acquire:얻다, 습득하다", "active:활동적인", "actual:실제의", "adapt:적응하다", "addict:중독되다", "addition:추가, 덧셈", "address:주소, 연설하다", "adequate:적절한", "adjust:조절하다", "admire:존경하다, 감탄하다",
+    "admit:인정하다", "adopt:입양하다, 채택하다", "adult:어른, 성인", "advance:나아가다, 발전", "advantage:이점, 장점", "advertise:광고하다", "advice:조언, 충고", "advise:조언하다", "affect:영향을 미치다", "afford:여유가 되다",
+    "afraid:두려워하는", "agency:대리점, 기관", "agent:대리인, 요원", "aggressive:공격적인", "agriculture:농업", "ahead:앞에, 미리", "aim:목표, 겨냥하다", "aircraft:항공기", "airline:항공사", "alarm:경보, 놀라게 하다",
+    "album:앨범, 사진첩", "alcohol:알코올", "alert:경계하는, 알리다", "alien:외계인, 외국의", "alike:비슷한", "alive:살아있는", "allow:허락하다", "almost:거의", "alone:혼자", "along:~을 따라",
+    "aloud:소리 내어", "alphabet:알파벳", "alter:바꾸다, 변경하다", "alternative:대안, 대체 가능한", "although:비록 ~일지라도", "altitude:고도, 높이", "altogether:완전히, 전부", "amaze:놀라게 하다", "ambassador:대사", "ambition:야망, 포부",
+    "ambulance:구급차", "among:~중에, ~사이에", "amount:양, 총계", "amuse:즐겁게 하다", "analyze:분석하다", "ancestor:조상, 선조", "anchor:닻, 앵커", "angel:천사", "anger:분노, 화", "angle:각도, 모서리",
+    "anniversary:기념일", "announce:발표하다", "annoy:짜증나게 하다", "annual:매년의, 연례의", "another:또 다른 하나", "anxiety:불안, 걱정", "anxious:불안해하는", "anyway:어쨌든", "apart:떨어져", "apartment:아파트",
+    "apologize:사과하다", "apology:사과", "apparent:분명한", "appeal:호소하다, 매력", "appear:나타나다", "appearance:외모, 출현", "appetite:식욕", "applaud:박수갈채를 보내다", "appliance:가전제품", "apply:지원하다, 적용하다",
+    "appoint:임명하다, 정하다", "appreciate:감사하다, 감상하다", "approach:다가가다, 접근", "appropriate:적절한", "approve:승인하다, 찬성하다", "aquarium:수족관", "area:지역, 면적", "argue:주장하다, 다투다", "argument:논쟁, 주장", "arise:발생하다, 일어나다",
+    "arm:팔, 무장하다", "army:군대, 육군", "around:주위에, 약", "arrange:정리하다, 마련하다", "arrest:체포하다", "arrival:도착", "arrow:화살, 화살표", "article:기사, 물품", "artificial:인공의", "artist:예술가, 화가",
+    "ash:재", "ashamed:부끄러워하는", "aside:한쪽에", "asleep:잠이 든", "aspect:측면, 양상", "assemble:모으다, 조립하다", "assist:돕다", "assistant:조수, 보조원", "associate:연관짓다, 동료", "assume:추정하다, 맡다",
+    "assure:보장하다, 안심시키다", "astonish:깜짝 놀라게 하다", "attach:붙이다, 첨부하다", "attack:공격하다", "attempt:시도하다", "attend:참석하다, 다니다", "attitude:태도, 자세", "attract:끌어들이다, 매혹하다", "attractive:매력적인", "auction:경매",
+    "audio:오디오, 소리의", "Avenue:거리, 대로", "average:평균, 보통의", "avoid:피하다", "awake:깨어있는", "award:상, 수여하다", "aware:알고 있는", "awful:끔찍한, 지독한", "awkward:어색한, 서투른", "background:배경",
+    "backward:뒤로, 거꾸로", "bacteria:박테리아, 세균", "badminton:배드민턴", "balance:균형", "balcony:발코니, 베란다", "bald:대머리의", "balloon:풍선", "bamboo:대나무", "ban:금지하다", "band:밴드, 띠",
+    "bandage:붕대, 반창고", "bang:쾅 하는 소리", "bank:은행, 강둑", "bankrupt:파산한", "banner:현수막, 배너", "bar:막대기, 매장", "barbecue:바비큐", "barber:이발사", "bare:벌거벗은, 노출된", "barely:간신히, 가까스로",
+    "bargain:특가품, 흥정하다", "bark:짖다, 나무껍질", "barn:헛간, 외양간", "acorn:도토리", "barrier:장벽, 장애물", "base:기초, 본부", "baseball:야구", "basement:지하실", "basic:기본적인", "basin:세면대, 분지",
+    "basket:바구니", "basketball:농구", "bat:방망이, 박쥐", "bath:목욕", "bathroom:욕실, 화장실", "battle:전투, 싸움", "bay:만(바다)", "beach:해변, 바닷가", "bead:구슬", "Zebra:얼룩말",
+    "beam:광선, 기둥", "bean:콩", "bear:곰, 참다", "beard:턱수염", "beast:짐승, 야수", "beat:이기다, 두드리다", "beauty:아름다움, 미인", "become:~이 되다", "beef:소고기", "beetle:딱정벌레",
+    "beg:간청하다, 구걸하다", "begin:시작하다", "behalf:이익, 대표하여", "behave:행동하다, 예의를 갖추다", "behavior:행동, 태도", "behind:~뒤에", "belief:믿음, 신념", "believe:믿다", "bell:종, 방울", "belong:속하다",
+    "below:~아래에", "belt:벨트, 허리띠", "bench:벤치, 긴 의자", "bend:구부리다", "beneath:~의 바로 아래에", "benefit:이익, 혜택", "ripen:익다", "beside:~옆에", "besides:게다가, ~외에", "bet:내기하다, 확신하다",
+    "betray:배신하다", "beyond:~너머에, 초월하여", "bias:편견, 성향", "bicycle:자전거", "bid:입찰하다, 명령하다", "billion:10억", "bin:쓰레기통", "bind:묶다, 결합하다", "biography:전기, 일대기", "biology:생물학",
+    "birth:탄생, 출생", "biscuit:비스킷, 과자", "bit:조금, 작은 조각", "bite:물다, 한 입", "blame:탓하다, 비난", "blank:빈칸, 멍한", "blanket:담요", "blast:폭발, 강한 바람", "bleed:피를 흘리다", "blend:섞다, 조화되다",
+    "bless:축복하다", "blind:눈이 먼, 블라인드", "blink:눈을 깜빡이다", "block:막다, 구역", "blonde:금발의", "blood:피, 혈액", "blossom:꽃, 피어나다", "blow:불다", "board:판자, 탑승하다", "boast:자랑하다",
+    "boat:보트, 작은 배", "body:몸, 신체", "bold:대담한, 굵은", "bolt:볼트, 빗장", "bomb:폭탄", "bond:유대, 결속", "bone:뼈", "bonus:보너스, 상여금", "book:책, 예약하다", "boom:붐, 급성장",
+    "boost:북돋우다, 증가시키다", "boot:부츠, 장화", "border:국경, 가장자리", "bore:지루하게 하다", "bored:지루해하는", "boring:지루한", "born:태어난", "boss:상사, 대장", "bother:괴롭히다, 신경쓰다", "bottle:병",
+    "bottom:바닥, 맨 아래", "bounce:튀다, 뛰어오르다", "bound:향하는, 얽매인", "boundary:경계, 한계", "bow:절하다, 활, 리본", "bowl:그릇, 사발", "box:상자", "brain:뇌, 두뇌", "brake:브레이크, 제동", "branch:나뭇가지, 지점",
+    "brand:상표, 브랜드", "brave:용감한", "bravery:용기", "bread:빵", "break:깨다, 휴식", "breakfast:아침식사", "breast:가슴", "breath:숨, 호흡", "breathe:숨을 쉬다", "breeze:산들바람, 미풍",
+    "brick:벽돌", "bride:신부", "bridge:다리, 교량", "brief:간단한, 짧은", "bright:밝은, 영리한", "brilliant:훌륭한, 눈부신", "bring:가져오다", "broad:넓은", "broadcast:방송하다", "broom:빗자루",
+    "brother:형제", "brow:이마, 눈썹", "brown:갈색", "brush:붓, 솔질하다", "bubble:거품, 비눗방울", "bucket:양동이", "Acorns:도토리들", "budget:예산", "buffalo:물소, 버팔로", "bug:벌레, 오류",
+    "build:짓다, 만들다", "bulb:전구, 알뿌리", "bulk:크기, 대량", "bull:황소", "bullet:총알", "bully:괴롭히다, 약자 괴롭히는 사람", "bump:부딪치다, 혹", "bunch:다발, 송이", "bundle:꾸러미, 묶음", "burden:부담, 짐",
+    "bureau:국, 사무소", "burglar:강도, 빈집털이", "burn:타다, 화상", "burst:터지다, 폭발하다", "bury:묻다, 매장하다", "bush:덤불, 관목", "business:사업, 일", "busy:바쁜", "butcher:정육점 주인", "butter:버터",
+    "butterfly:나비", "button:단추, 버튼", "buzz:윙윙거리다", "cab:택시, 운전석", "cabbage:양배추", "cabin:오두막, 객실", "cabinet:장식장, 내각", "cable:케이블, 전선", "cactus:선인장", "cafe:카페",
+    "cafeteria:구내식당, 급식실", "cage:새장, 우리", "calculate:계산하다", "calculator:계산기", "calendar:달력", "calf:송아지, 종아리", "call:부르다, 전화하다", "calm:차분한, 진정시키다", "camel:낙타", "camera:카메라",
+    "camp:캠프, 야영하다", "campaign:캠페인, 운동", "campus:교정, 캠퍼스", "can:할 수 있다, 캔", "canal:운하, 수로", "cancel:취소하다", "cancer:암", "candidate:후보자", "candle:양초", "candy:사탕",
+    "cane:지팡이, 사탕수수", "cannon:대포", "canoe:카누, 통나무배", "canyon:협곡", "cap:모자, 뚜껑", "capable:유능한, 할 수 있는", "capacity:용량, 능력", "cape:망토, 곶", "captain:선장, 주장", "capture:포획하다, 포착하다",
+    "carbon:탄소", "card:카드, 엽서", "cardboard:판지, 두꺼운 종이", "care:돌보다, 관심", "career:직업, 경력", "careless:부주의한", "cargo:화물", "carpenter:목수", "carpet:카펫, 양탄자", "carriage:마차, 객차",
+    "carrier:운반인, 보균자", "carrot:당근", "carry:나르다, 휴대하다", "cart:수레, 카트", "cartoon:만화", "carve:조각하다, 새기다", "case:경우, 상자, 사건", "cash:현금", "cast:던지다, 배역을 정하다", "castle:성",
+    "casual:평상시의, 우연한", "catalog:목록, 카탈로그", "catch:잡다", "category:범주, 부문", "cattle:소, 가축", "cause:원인, 일으키다", "caution:주의, 조심", "cave:동굴", "cease:중단하다, 그치다", "ceiling:천장",
+    "celebrate:축하하다, 기념하다", "celebrity:유명인, 연예인", "cell:세포, 작은 방", "cellar:지하실", "cement:시멘트", "cemetery:묘지", "center:중심, 센터", "central:중심의, 핵심적인", "century:세기, 100년", "ceramic:도자기의",
+    "cereal:시리얼, 곡물", "ceremony:의식, 기념식", "certain:확실한, 어떤", "certainly:틀림없이, 물론", "certificate:증명서, 자격증", "chain:사슬, 체인점", "chair:의자", "chairman:의장, 회장", "chalk:분필", "chamber:방, 회의실",
+    "champion:챔피언, 우승자", "championship:선수권 대회", "chance:기회, 가능성", "change:바꾸다, 변화, 거스름돈", "channel:채널, 해협", "chaos:혼돈, 대혼란", "chapter:장(책), 시기", "charcoal:숯, 목탄", "charge:요금, 충전하다, 책임", "charm:매력, 부적",
+    "charming:매력적인", "chart:도표, 차트", "chase:뒤쫓다, 추적", "chat:수다를 떨다, 채팅", "cheat:속이다, 부정행위하다", "check:확인하다, 수표", "cheek:뺨, 볼", "cheerful:쾌활한, 명랑한", "cheese:치즈", "chemical:화학의, 화학물질",
+    "chemistry:화학", "cheque:수표", "cherry:체리, 벚나무", "chess:체스", "chest:가슴, 큰 상자", "chew:씹다", "chick:병아리", "chicken:닭, 치킨", "chief:우두머리, 주요한", "child:아이, 어린이",
+    "childhood:어린 시절", "chill:냉기, 차갑게 하다", "chilly:쌀쌀한", "chimney:굴뚝", "chimpanzee:침팬지", "chin:턱", "chip:조각, 칩", "chocolate:초콜릿", "choice:선택", "choir:합창단, 성가대",
+    "choke:숨이 막히다", "chop:썰다, 패다", "chopstick:젓가락", "chorus:합창, 후렴", "church:교회", "cigarette:담배", "cinema:영화관", "circle:원, 동그라미", "circuit:회로, 순회", "circulate:순환하다, 유포하다",
+    "circumstance:상황, 환경", "circus:서커스", "cite:인용하다", "city:도시", "civil:시민의, 민간의", "civilization:문명", "claim:주장하다, 요구하다", "clap:박수를 치다", "clarify:명확하게 하다", "clash:충돌하다",
+    "clasp:움켜쥐다, 버클", "class:수업, 학급, 계층", "classic:고전의, 일류의", "classical:클래식의, 고전적인", "classify:분류하다", "classmate:반 친구, 급우", "classroom:교실", "clause:조항, 절(문법)", "claw:발톱, 집게발", "clay:점토, 찰흙",
+    "clean:깨끗한, 청소하다", "clear:맑은, 분명한, 치우다", "clerk:점원, 사무원", "clever:영리한, 기발한", "click:딸깍 소리내다, 클릭하다", "client:고객, 의뢰인", "cliff:절벽, 낭떠러지", "climax:절정, 클라이맥스", "climb:오르다, 등반하다", "cling:매달리다, 고수하다",
+    "clinic:병원, 의과", "clip:클립, 잘라내다", "cloak:망토", "clock:시계", "clone:복제하다", "close:닫다, 가까운", "closet:벽장, 옷장", "cloth:천, 옷감", "clothes:옷, 의복", "cloud:구름",
+    "cloudy:구름 낀, 흐린", "clown:광대, 삐에로", "club:동아리, 클럽, 방망이", "clue:단서, 실마리", "clumsy:서투른, 어설픈", "cluster:무리, 송이", "clutch:꽉 잡다", "coach:코치, 장거리 버스", "coal:석탄", "coarse:거친, 굵은",
+    "coast:해안, 바닷가", "coaster:롤러코스터, 컵받침", "coat:코트, 외투", "cobweb:거미줄", "cockroach:바퀴벌레", "coconut:코코넛", "code:암호, 규칙, 코드", "coffee:커피", "coffin:관", "coil:고리, 감다",
+    "coincidence:우연의 일치", "cold:차가운, 감기", "collapse:무너지다, 붕괴하다", "collar:옷깃, 목걸이", "colleague:동료", "collect:모으다, 수집하다", "collection:수집품, 모음", "college:대학", "collide:충돌하다", "colony:식민지, 군집",
+    "color:색깔, 칠하다", "colorful:다채로운, 화려한", "column:기둥, 칼럼, 세로줄", "comb:빗, 빗질하다", "combat:전투, 싸우다", "combine:결합하다, 겸비하다", "come:오다", "comedy:코미디, 희극", "comet:혜성", "comfort:편안함, 위로하다",
+    "comic:웃기는, 만화의", "command:명령하다, 지휘", "commander:사령관, 지휘관", "comment:논평, 의견", "commerce:상업, 무역", "commercial:상업의, 광고방송", "commission:위원회, 수수료", "commit:저지르다, 전념하다", "committee:위원회", "common:흔한, 공통의",
+    "companion:동반자, 친구", "company:회사, 함께 있음", "compass:나침반", "compel:강요하다", "compete:경쟁하다, 겨루다", "competent:유능한", "competition:경쟁, 대회", "complain:불평하다, 항의하다", "complaint:불평, 불만", "complete:완성하다, 완전한",
+    "complex:복잡한, 단지", "complicate:복잡하게 만들다", "compliment:칭찬, 칭찬하다", "component:부품, 구성요소", "compose:작곡하다, 구성하다", "composer:작곡가", "compound:화합물, 복합의", "comprehend:이해하다", "comprehensive:포괄적인, 종합적인", "compromise:타협하다, 절충",
+    "compute:계산하다", "computer:컴퓨터", "comrade:동지, 동료", "conceal:숨기다, 감추다", "conceive:생각해내다, 상상하다", "concept:개념", "concern:걱정, 관심사", "conclude:결론짓다, 끝내다", "conclusion:결론", "concrete:구체적인, 콘크리트",
+    "condemn:규탄하다, 선고하다", "condition:상태, 조건", "conduct:수행하다, 지휘하다, 행동", "conductor:지휘자, 안내원", "cone:원뿔, 솔방울", "conference:회의, 학회", "confess:고백하다, 자백하다", "confidence:자신감, 신뢰", "confine:국한시키다, 가두다", "confirm:확인하다, 확정하다",
+    "conflict:갈등, 충돌", "conform:따르다, 순응하다", "confront:직면하다, 맞서다", "confuse:혼란스럽게 하다", "confusion:혼란, 혼동", "congress:의회, 국회", "connect:연결하다", "connection:연결, 관련", "conscience:양심", "conscious:의식하고 있는",
+    "consent:동의, 허락하다", "consequence:결과, 중요성", "conservation:보호, 보존", "conservative:보수적인", "consider:고려하다, 생각하다", "considerable:상당한", "considerate:배려심 있는", "consist:이루어져 있다", "consistent:일관된", "console:위로하다, 제어반",
+    "constant:끊임없는, 일정한", "constitute:구성하다", "constitution:헌법, 체질", "construct:건설하다, 구성하다", "construction:건설, 공사", "consult:상담하다, 참고하다", "consume:소비하다, 먹다", "consumer:소비자", "contact:연락하다, 접촉", "contain:포함하다, 들어있다",
+    "container:용기, 컨테이너", "contemporary:현대의, 동시대의", "content:내용물, 만족하는", "contest:대회, 시합", "context:맥락, 전후사정", "continual:계속되는", "continue:계속하다", "continuous:연속적인", "contract:계약, 수축하다", "contradict:모순되다, 반박하다",
+    "contrary:반대의", "contrast:대조, 대비하다", "contribute:기여하다, 기부하다", "control:통제하다, 조절", "controversy:논란, 논쟁", "convenient:편리한", "convention:관습, 집회", "conversation:대화", "convert:전환하다, 바꾸다", "convey:전달하다, 실어나르다",
+    "convict:유죄를 선고하다", "convince:확신시키다, 설득하다", "cook:요리하다, 요리사", "cookie:쿠키", "cool:시원한, 멋진", "cooperate:협력하다, 협동하다", "coordinate:조정하다", "cop:경찰관", "cope:대처하다, 극복하다", "copper:구리",
+    "copy:복사하다, 사본", "copyright:저작권", "coral:산호", "cord:줄, 코드", "core:핵심, 중심부", "cork:코르크 마개", "corn:옥수수", "corporation:기업, 법인", "corps:군단, 단", "correspond:일치하다, 서신을 주고받다"
+  ];
+
+  const WORD_DATABASE = [...BASE_WORDS_260];
+  EXTRA_WORDS_RAW.forEach((pair, idx) => {
+    const [en, ko] = pair.split(':');
+    const newId = 261 + idx;
+    WORD_DATABASE.push({
+      id: newId,
+      en: en.trim(),
+      ko: ko.trim(),
+      ex: `Let's learn the word "${en.trim()}" today.`
+    });
+  });
+
   // =========================================================================
-  // 2. 다마고치 프로필 시스템 & 앱 상태
+  // 2. 다마고치 프로필 시스템 & 앱 상태 (기존 데이터 100% 보존 마이그레이션)
   // =========================================================================
   let profiles = ["첫째 아이"];
   let currentProfile = "첫째 아이";
@@ -791,7 +917,8 @@
   function getDefaultProfileObj() {
     return {
       week: 1, day: 1, wrongWordIds: [], dailySchedules: {}, weeklyRecords: {},
-      stars: 0, perfectWeeks: [], petExp: 0, ownedItems: [], equippedItem: null
+      stars: 0, perfectWeeks: [], petExp: 0, ownedItems: [], equippedItem: null,
+      monsterColor: 'default'
     };
   }
 
@@ -811,7 +938,17 @@
     profiles.forEach(p => {
       const pData = localStorage.getItem(`elem_vocab_data_${p}`);
       if (pData) {
-        allProfilesData[p] = { ...getDefaultProfileObj(), ...JSON.parse(pData) };
+        try {
+          const parsedData = JSON.parse(pData);
+          // 기존 유저 데이터를 절대 덮어쓰지 않고 새로운 속성(monsterColor 등)만 안전하게 병합
+          allProfilesData[p] = {
+            ...getDefaultProfileObj(),
+            ...parsedData,
+            monsterColor: parsedData.monsterColor || 'default'
+          };
+        } catch (e) {
+          allProfilesData[p] = getDefaultProfileObj();
+        }
       } else {
         allProfilesData[p] = getDefaultProfileObj();
       }
@@ -832,11 +969,19 @@
   function getCurrentState() { return allProfilesData[currentProfile]; }
 
   function getMonsterIcon(badgeCount) {
-    if (badgeCount < 1) return { icon: "🥚", name: "신비한 알" };
-    if (badgeCount < 3) return { icon: "🐣", name: "아기 공룡" };
-    if (badgeCount < 5) return { icon: "🦎", name: "꼬마 드래곤" };
-    if (badgeCount < 7) return { icon: "🦖", name: "전투 티렉스" };
-    return { icon: "🐉", name: "전설의 드래곤" };
+    if (badgeCount < 1) return { icon: "🥚", name: "신비한 알", hatched: false };
+    if (badgeCount < 3) return { icon: "🐣", name: "아기 공룡", hatched: true };
+    if (badgeCount < 5) return { icon: "🦎", name: "꼬마 드래곤", hatched: true };
+    if (badgeCount < 7) return { icon: "🦖", name: "전투 티렉스", hatched: true };
+    return { icon: "🐉", name: "전설의 드래곤", hatched: true };
+  }
+
+  function getMonsterFilterStyle(profileName = currentProfile) {
+    const st = allProfilesData[profileName];
+    const badgeCount = getUnlockedBadgeCount(profileName);
+    if (!st || badgeCount < 1) return 'none'; // 알 상태일 때는 염색 미적용
+    const found = MONSTER_COLORS.find(c => c.id === st.monsterColor);
+    return found ? found.filter : 'none';
   }
 
   function getEquippedAccessoryIcon(profileName = currentProfile) {
@@ -903,11 +1048,15 @@
     container.innerHTML = profiles.map(p => {
       const badgeCount = getUnlockedBadgeCount(p);
       const monster = getMonsterIcon(badgeCount);
+      const filterCss = getMonsterFilterStyle(p);
       const accIcon = getEquippedAccessoryIcon(p);
       const stars = (allProfilesData[p] && allProfilesData[p].stars) ? allProfilesData[p].stars : 0;
       const isActive = p === currentProfile;
       return `<button class="profile-chip ${isActive ? 'active' : ''}" onclick="switchProfile('${p}')">
-                <span style="font-size: 1.15rem;">${accIcon}${monster.icon}</span> ${p} <span class="daily-stars-badge">⭐${stars}</span>
+                <span style="font-size: 1.15rem; display:inline-flex; align-items:center;">
+                  <span>${accIcon}</span><span style="filter:${filterCss}; display:inline-block;">${monster.icon}</span>
+                </span>
+                ${p} <span class="daily-stars-badge">⭐${stars}</span>
                 ${profiles.length > 1 ? `<span onclick="deleteProfile(event, '${p}')" style="margin-left:4px; opacity:0.6; font-size:0.8rem;" title="플레이어 삭제">✕</span>` : ''}
               </button>`;
     }).join('');
@@ -925,29 +1074,34 @@
   }
 
   // =========================================================================
-  // 3. 단어 배정 & 화면 렌더링 (일일 학습 / 스티커 도감 / 몬스터 상점)
+  // 3. 단어 배정 알고리즘 (1~3주차: 하루 10개 / 4~16주차: 하루 20개 [신규 12 + 복습 8])
+  // - 기존 플레이어가 이미 생성한 4주차 이상 캐시 데이터도 20개 미만이면 자동으로 20개로 확장!
   // =========================================================================
   function getWordsForDay(week, day) {
     const state = getCurrentState();
     const key = `W${week}_D${day}`;
-    if (state.dailySchedules[key]) {
+    const targetCount = week >= 4 ? 20 : 10;
+
+    if (state.dailySchedules[key] && state.dailySchedules[key].length >= targetCount) {
       return state.dailySchedules[key].map(item => ({
-        word: WORD_DATABASE.find(w => w.id === item.id),
+        word: WORD_DATABASE.find(w => w.id === item.id) || WORD_DATABASE[0],
         isReview: item.isReview
       }));
     }
 
     let result = [];
     if (week === 1) {
+      // 1주차: 하루 10개 신규 (ID 1~50)
       const startIndex = (day - 1) * 10;
       result = WORD_DATABASE.slice(startIndex, startIndex + 10).map(w => ({ id: w.id, isReview: false }));
-    } else {
+    } else if (week <= 3) {
+      // 2~3주차: 하루 10개 (신규 6 + 전주 복습 4) (ID 51~110)
       const newStartIndex = 50 + (week - 2) * 30 + (day - 1) * 6;
       const newWords = WORD_DATABASE.slice(newStartIndex, newStartIndex + 6);
       let prevWeekPoolIds = [];
       for (let d = 1; d <= 5; d++) {
         getWordsForDay(week - 1, d).forEach(pw => {
-          if (!prevWeekPoolIds.includes(pw.word.id)) prevWeekPoolIds.push(pw.word.id);
+          if (pw.word && !prevWeekPoolIds.includes(pw.word.id)) prevWeekPoolIds.push(pw.word.id);
         });
       }
       const shuffledReview = [...prevWeekPoolIds].sort(() => Math.random() - 0.5).slice(0, 4);
@@ -955,14 +1109,33 @@
         ...newWords.map(w => ({ id: w.id, isReview: false })),
         ...shuffledReview.map(id => ({ id: id, isReview: true }))
       ];
+    } else {
+      // 4~16주차(4개월): 하루 20개 (신규 12 + 전주 복습 8) (ID 111 ~ 890)
+      const newStartIndex = 110 + (week - 4) * 60 + (day - 1) * 12;
+      const newWords = WORD_DATABASE.slice(newStartIndex, newStartIndex + 12);
+      let prevWeekPoolIds = [];
+      for (let d = 1; d <= 5; d++) {
+        getWordsForDay(week - 1, d).forEach(pw => {
+          if (pw.word && !prevWeekPoolIds.includes(pw.word.id)) prevWeekPoolIds.push(pw.word.id);
+        });
+      }
+      const shuffledReview = [...prevWeekPoolIds].sort(() => Math.random() - 0.5).slice(0, 8);
+      result = [
+        ...newWords.map(w => ({ id: w.id, isReview: false })),
+        ...shuffledReview.map(id => ({ id: id, isReview: true }))
+      ];
     }
+
     state.dailySchedules[key] = result;
     saveGlobalData();
-    return result.map(item => ({ word: WORD_DATABASE.find(w => w.id === item.id), isReview: item.isReview }));
+    return result.map(item => ({
+      word: WORD_DATABASE.find(w => w.id === item.id) || WORD_DATABASE[0],
+      isReview: item.isReview
+    }));
   }
 
   function speakWord(text) {
-    initAudio();
+    getReadyAudioContext();
     if (!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
@@ -979,10 +1152,16 @@
       document.getElementById('schedule-status-bar').style.display = 'flex';
       if (state.day <= 5) {
         document.getElementById('current-schedule').textContent = `📅 ${state.week}주차 - Day ${state.day}`;
-        document.getElementById('schedule-desc').textContent = state.week === 1 ? '오늘의 단어 10개' : '신규 6 + 복습 4';
+        if (state.week === 1) {
+          document.getElementById('schedule-desc').textContent = '오늘의 단어 10개 (신규 10)';
+        } else if (state.week <= 3) {
+          document.getElementById('schedule-desc').textContent = '오늘의 단어 10개 (신규 6 + 복습 4)';
+        } else {
+          document.getElementById('schedule-desc').textContent = '🔥 파워업 20단어 (신규 12 + 복습 8)';
+        }
       } else {
         document.getElementById('current-schedule').textContent = `🏆 ${state.week}주차 - 주말 보스전`;
-        document.getElementById('schedule-desc').textContent = '통과 기준: 80점(24개) 이상';
+        document.getElementById('schedule-desc').textContent = '30문항 출제 · 통과 기준: 80점(24개) 이상';
       }
     } else {
       document.getElementById('schedule-status-bar').style.display = 'none';
@@ -997,13 +1176,14 @@
     }
   }
 
-  // [수정 완료] 내 몬스터 상태창과 별 조각 상태창이 2개의 독립 카드로 분리된 스티커 도감 화면
+  // 스티커 도감 화면 (16주차 4개월 도감 지원)
   function renderRewardsScreen() {
     updateHeaderAndBanner();
     document.getElementById('footer-controls').style.display = 'none';
     const state = getCurrentState();
     const unlockedCount = getUnlockedBadgeCount();
     const monster = getMonsterIcon(unlockedCount);
+    const filterCss = getMonsterFilterStyle();
     const accIcon = getEquippedAccessoryIcon();
     const petLv = Math.floor((state.petExp || 0) / 50) + 1;
 
@@ -1029,14 +1209,14 @@
 
     document.getElementById('main-view').innerHTML = `
       <div class="reward-summary-grid">
-        <!-- 1. 분리된 내 몬스터 상태 카드 -->
         <div class="summary-card monster-box">
           <div class="label">🐉 내 몬스터 상태</div>
-          <div class="num">${accIcon}${monster.icon} ${monster.name}</div>
-          <div class="sub-info">애정도 Lv.${petLv} · 배지 ${unlockedCount}/8개</div>
+          <div class="num">
+            <span>${accIcon}</span><span style="filter:${filterCss}; display:inline-block;">${monster.icon}</span> ${monster.name}
+          </div>
+          <div class="sub-info">애정도 Lv.${petLv} · 배지 ${unlockedCount}/16개</div>
         </div>
 
-        <!-- 2. 분리된 별 조각 상태 카드 -->
         <div class="summary-card star-box">
           <div class="label">🌟 모은 일일 별 조각</div>
           <div class="num">⭐ ${state.stars || 0}개</div>
@@ -1045,7 +1225,7 @@
       </div>
 
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <h3 style="margin: 0; color: #1F2937;">✨ ${currentProfile}의 스티커 도감</h3>
+        <h3 style="margin: 0; color: #1F2937;">✨ ${currentProfile}의 4개월(16주) 스티커 도감</h3>
         <span style="font-size: 0.82rem; color: #6B7280;">100점 통과 시 전설 배지!</span>
       </div>
       <div class="sticker-grid">${stickersHtml}</div>
@@ -1053,7 +1233,7 @@
   }
 
   // =========================================================================
-  // 🏪 몬스터 상점 화면 및 구매/착용 로직
+  // 🏪 몬스터 상점 화면 (간식 10종 / 꾸미기 10종 / 몬스터 염색 살롱)
   // =========================================================================
   function renderShopScreen() {
     updateHeaderAndBanner();
@@ -1061,10 +1241,44 @@
     const state = getCurrentState();
     const unlockedCount = getUnlockedBadgeCount();
     const monster = getMonsterIcon(unlockedCount);
+    const filterCss = getMonsterFilterStyle();
     const accIcon = getEquippedAccessoryIcon();
     const petLv = Math.floor((state.petExp || 0) / 50) + 1;
     const expRemain = 50 - ((state.petExp || 0) % 50);
 
+    // 1) 몬스터 색상 염색 섹션 (알에서 깨어난 이후부터 활성화)
+    let colorSectionHtml = '';
+    if (!monster.hatched) {
+      colorSectionHtml = `
+        <div style="background:#FFFBEB; border:2px dashed #F59E0B; border-radius:16px; padding:16px; text-align:center; color:#92400E; font-weight:700;">
+          🥚 <strong>주말 시험을 1번 이상 통과해서 몬스터가 알에서 태어나면</strong><br>별 조각을 사용해 멋지게 몬스터 색깔을 바꿀 수 있어요!
+        </div>
+      `;
+    } else {
+      colorSectionHtml = `
+        <div class="color-grid">
+          ${MONSTER_COLORS.map(c => {
+            const isCurrent = (state.monsterColor || 'default') === c.id;
+            return `
+              <div class="shop-item-card ${isCurrent ? 'equipped' : ''}">
+                <div>
+                  <div class="color-swatch">
+                    <span style="filter:${c.filter}; display:inline-block;">${monster.icon}</span>
+                  </div>
+                  <div class="shop-item-name" style="font-size:0.88rem;">${c.name}</div>
+                </div>
+                ${isCurrent
+                  ? `<button class="btn btn-outline" style="width:100%; padding:7px; font-size:0.8rem; margin-top:8px;" disabled>적용 중</button>`
+                  : `<button class="btn" style="width:100%; padding:7px; font-size:0.8rem; margin-top:8px;" onclick="changeMonsterColor('${c.id}')">⭐ ${c.cost}개 염색</button>`
+                }
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // 2) 간식 코너 10종
     const foodsHtml = SHOP_FOODS.map(food => `
       <div class="shop-item-card">
         <div>
@@ -1078,6 +1292,7 @@
       </div>
     `).join('');
 
+    // 3) 꾸미기 아이템 10종
     const accHtml = SHOP_ACCESSORIES.map(acc => {
       const isOwned = (state.ownedItems || []).includes(acc.id);
       const isEquipped = state.equippedItem === acc.id;
@@ -1106,31 +1321,80 @@
       <div class="pet-room-card">
         <div class="pet-speech-bubble" id="pet-bubble">${petBubbleMessage}</div>
         <div class="pet-avatar-stage" id="pet-stage" onclick="pokeMonster()">
-          <span>${accIcon}</span><span>${monster.icon}</span>
+          <span>${accIcon}</span><span style="filter:${filterCss}; display:inline-block;">${monster.icon}</span>
         </div>
-        <div style="font-weight: 800; color: #312E81; font-size: 1.1rem;">${currentProfile}의 ${monster.name}</div>
+        <div style="font-weight: 800; color: #312E81; font-size: 1.1rem;">${currentProfile}의 ${monster.name} (터치해 보세요!)</div>
         <div class="pet-stats-row">
           <span class="pet-stat-pill">💕 애정도 Lv.${petLv} (다음 레벨까지 +${expRemain})</span>
           <span class="pet-stat-pill" style="color:#B45309; background:#FFFBEB;">⭐ 보유 별조각: ${state.stars || 0}개</span>
         </div>
       </div>
 
-      <div class="shop-section-title">🍓 냠냠 몬스터 간식 코너</div>
+      <div class="shop-section-title">
+        <span>🎨 몬스터 컬러 염색 살롱</span>
+        <span style="font-size:0.8rem; color:#6B7280; font-weight:600;">바꿀 때마다 ⭐15개 사용</span>
+      </div>
+      ${colorSectionHtml}
+
+      <div class="shop-section-title">
+        <span>🍓 냠냠 몬스터 간식 코너 (10종)</span>
+        <span style="font-size:0.8rem; color:#6B7280; font-weight:600;">먹일 때마다 애정도 UP!</span>
+      </div>
       <div class="shop-grid">${foodsHtml}</div>
 
-      <div class="shop-section-title">👑 멋쟁이 꾸미기 아이템</div>
+      <div class="shop-section-title">
+        <span>👑 멋쟁이 꾸미기 아이템 (10종)</span>
+        <span style="font-size:0.8rem; color:#6B7280; font-weight:600;">구매 후 언제든 착용 가능</span>
+      </div>
       <div class="shop-grid">${accHtml}</div>
     `;
   }
 
-  function pokeMonster() {
-    playSFX('correct');
+  function triggerMonsterBounceOnly() {
     const stage = document.getElementById('pet-stage');
     if (stage) {
       stage.classList.remove('pet-bounce');
       void stage.offsetWidth;
       stage.classList.add('pet-bounce');
     }
+  }
+
+  // 몬스터 터치 시 팝업 사운드 & 대사 반응 (꼬마 드래곤 이상에서도 100% 작동)
+  function pokeMonster() {
+    playSFX('poke');
+    const unlockedCount = getUnlockedBadgeCount();
+    const monster = getMonsterIcon(unlockedCount);
+    const msgs = [
+      `크아앙! 나는 멋진 ${monster.name}이야! 🔥`,
+      `간지러워~ 오늘 영단어 퀘스트는 다 깼어? 😆`,
+      `맛있는 간식이랑 멋진 아이템 사줘서 고마워! 💕`,
+      `우리 같이 16주차 명예의 전당까지 가보자! 🏆`
+    ];
+    petBubbleMessage = msgs[Math.floor(Math.random() * msgs.length)];
+    const bubbleEl = document.getElementById('pet-bubble');
+    if (bubbleEl) bubbleEl.textContent = petBubbleMessage;
+    triggerMonsterBounceOnly();
+  }
+
+  // 몬스터 색상 변경 함수 (바꿀 때마다 별 소모)
+  function changeMonsterColor(colorId) {
+    const state = getCurrentState();
+    const colorObj = MONSTER_COLORS.find(c => c.id === colorId);
+    if (!colorObj) return;
+
+    if ((state.stars || 0) < colorObj.cost) {
+      playSFX('wrong');
+      alert(`별 조각이 부족해요! (염색 비용: ⭐${colorObj.cost}개 / 현재 보유: ⭐${state.stars || 0}개)`);
+      return;
+    }
+
+    state.stars -= colorObj.cost;
+    state.monsterColor = colorId;
+    petBubbleMessage = `우와! [${colorObj.name}] 색깔로 변신했어! 어때, 신비롭지? 🌈`;
+    playSFX('color');
+    saveGlobalData();
+    renderShopScreen();
+    setTimeout(triggerMonsterBounceOnly, 50);
   }
 
   function buyFood(foodId) {
@@ -1150,7 +1414,7 @@
     playSFX('eat');
     saveGlobalData();
     renderShopScreen();
-    setTimeout(pokeMonster, 50);
+    setTimeout(triggerMonsterBounceOnly, 50);
   }
 
   function buyAccessory(accId) {
@@ -1172,7 +1436,7 @@
     playSFX('fanfare');
     saveGlobalData();
     renderShopScreen();
-    setTimeout(pokeMonster, 50);
+    setTimeout(triggerMonsterBounceOnly, 50);
   }
 
   function toggleAccessory(accId) {
@@ -1196,12 +1460,13 @@
     const state = getCurrentState();
 
     if (state.day === 6) {
+      const totalWeekWordsCount = state.week >= 4 ? 100 : 50;
       document.getElementById('main-view').innerHTML = `
         <div style="text-align: center; padding: 24px 10px;">
           <div style="font-size: 3.5rem; margin-bottom: 10px;">📝</div>
           <h2 style="margin-bottom: 10px;">${state.week}주차 주말 보스전!</h2>
-          <p style="color: #4B5563; line-height: 1.6; margin-bottom: 24px;">이번 주 배운 단어 30문제가 무작위 출제됩니다.<br><span style="color: var(--primary); font-weight: 700;">80% 이상 통과 시 칭찬 배지 획득!</span><br>100점을 맞으면 전설의 배지로 변합니다!</p>
-          <button class="btn" style="font-size: 1.15rem; padding: 16px 32px;" onclick="startWeekendExam()">🚀 주말 보스전 시작</button>
+          <p style="color: #4B5563; line-height: 1.6; margin-bottom: 24px;">이번 주 배운 단어 ${totalWeekWordsCount}개 중 <strong>30문제</strong>가 무작위 출제됩니다.<br><span style="color: var(--primary); font-weight: 700;">80%(24개) 이상 통과 시 칭찬 배지 & ⭐20개 획득!</span><br>100점을 맞으면 전설의 퍼펙트 배지로 변합니다!</p>
+          <button class="btn" style="font-size: 1.15rem; padding: 16px 32px;" onclick="startWeekendExam()">🚀 주말 보스전 시작 (30문항)</button>
         </div>
       `;
       return;
@@ -1221,25 +1486,25 @@
 
     document.getElementById('main-view').innerHTML = `
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <span style="font-weight: 700; color: #374151;">🔊 단어를 외우고 일일 퀘스트(⭐+10)에 도전하세요!</span>
-        <button class="btn btn-secondary" onclick="startDailyPractice()">✍️ 일일 퀘스트 시작</button>
+        <span style="font-weight: 700; color: #374151;">🔊 한 번에 다 맞히면 보너스 ⭐+5개 추가 지급! (총 ⭐15개)</span>
+        <button class="btn btn-secondary" onclick="startDailyPractice()">✍️ 일일 퀘스트 시작 (${todayWords.length}문항)</button>
       </div>
       <div class="word-grid">${cardsHtml}</div>
     `;
   }
 
   // =========================================================================
-  // 4. 퀴즈 엔진 & 콤보 시스템
+  // 4. 퀴즈 엔진 & 올클리어 보너스(+5⭐) 시스템
   // =========================================================================
   function startDailyPractice() {
-    initAudio();
+    getReadyAudioContext();
     const todayWords = getWordsForDay(getCurrentState().week, getCurrentState().day).map(i => i.word);
     quizSession = { mode: 'daily', questions: todayWords.map(w => createQuestionObject(w)), currentIndex: 0, score: 0, comboCount: 0, wrongIdsInThisQuiz: [] };
     renderQuizQuestion();
   }
 
   function startWeekendExam() {
-    initAudio();
+    getReadyAudioContext();
     let weekWords = [];
     for (let d = 1; d <= 5; d++) getWordsForDay(getCurrentState().week, d).forEach(item => weekWords.push(item.word));
     const selected30 = weekWords.sort(() => Math.random() - 0.5).slice(0, 30);
@@ -1248,7 +1513,7 @@
   }
 
   function startWrongNoteQuiz() {
-    initAudio();
+    getReadyAudioContext();
     currentTab = 'study';
     document.getElementById('tab-study').classList.add('active');
     document.getElementById('tab-rewards').classList.remove('active');
@@ -1331,6 +1596,7 @@
       comboEl.style.animation = 'none';
       feedbackEl.innerHTML = `<div class="feedback-msg feedback-wrong">❌ 오답! 정답: <strong>${q.word.en} (${q.word.ko})</strong></div>`;
       if (!state.wrongWordIds.includes(q.word.id)) { state.wrongWordIds.push(q.word.id); saveGlobalData(); }
+      if (!quizSession.wrongIdsInThisQuiz.includes(q.word.id)) { quizSession.wrongIdsInThisQuiz.push(q.word.id); }
     }
 
     setTimeout(() => {
@@ -1340,11 +1606,13 @@
     }, 1250);
   }
 
+  // [수정 완료] 일일 테스트 한 번에 다 맞히면 +5개 보너스 지급!
   function renderQuizResult() {
     const state = getCurrentState();
     const total = quizSession.questions.length;
     const score = quizSession.score;
     const percent = Math.round((score / total) * 100);
+    const isAllCorrectInOneGo = (score === total && quizSession.wrongIdsInThisQuiz.length === 0);
 
     let html = `<div class="quiz-box"><h2 style="font-size: 1.8rem; color: var(--primary);">결과: ${score} / ${total}개 정답 (${percent}점)</h2>`;
 
@@ -1364,7 +1632,7 @@
       }
 
       if (passed) {
-        state.stars = (state.stars || 0) + 20; // 주말 통과 보너스 별조각
+        state.stars = (state.stars || 0) + 20;
         saveGlobalData();
         playSFX('fanfare');
         fireConfetti();
@@ -1383,8 +1651,36 @@
         saveGlobalData();
         html += `<p>80점(24개) 이상이어야 통과합니다. 다시 도전해 보세요!</p><button class="btn" onclick="startWeekendExam()">🔄 재도전</button>`;
       }
+    } else if (quizSession.mode === 'daily') {
+      const baseStars = 10;
+      const bonusStars = isAllCorrectInOneGo ? 5 : 0;
+      const totalEarned = baseStars + bonusStars;
+      state.stars = (state.stars || 0) + totalEarned;
+      saveGlobalData();
+      playSFX('fanfare');
+      if (isAllCorrectInOneGo) fireConfetti();
+
+      html += `
+        <div class="daily-reward-celebration">
+          <div style="font-size: 3rem;">${isAllCorrectInOneGo ? '🌟' : '⭐'}</div>
+          <div style="font-size: 1.25rem; font-weight: 900; color:#065F46;">
+            ${isAllCorrectInOneGo ? '🎉 한 번에 올클리어 달성! (+5 보너스!)' : '일일 퀘스트 완료!'}
+          </div>
+          <div style="font-size: 1.05rem; font-weight: 800; margin-top: 6px; color:#047857;">
+            ${isAllCorrectInOneGo
+              ? `기본 ⭐10개 + 올클리어 보너스 ⭐5개 = <strong>총 ⭐15개 획득!</strong>`
+              : `기본 보상 <strong>⭐10개 획득!</strong> (틀린 문제를 복습해 보세요!)`}
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn" onclick="renderMainScreen()">📖 단어장으로</button>
+          ${state.wrongWordIds.length > 0 ? `<button class="btn btn-danger" onclick="startWrongNoteQuiz()">🚨 오답 바로 복습하기</button>` : ''}
+          <button class="btn btn-warning" onclick="switchTab('shop')">🏪 몬스터 상점 가기</button>
+        </div>
+      `;
     } else {
-      let earnedStars = quizSession.mode === 'wrong' ? 5 : 10;
+      // 오답 노트 모드
+      const earnedStars = 5;
       state.stars = (state.stars || 0) + earnedStars;
       saveGlobalData();
       playSFX('fanfare');
@@ -1392,11 +1688,12 @@
       html += `
         <div class="daily-reward-celebration">
           <div style="font-size: 3rem;">⭐</div>
-          <div style="font-size: 1.2rem; font-weight: 800;">퀘스트 완료! 별조각 ${earnedStars}개 획득!</div>
+          <div style="font-size: 1.2rem; font-weight: 800;">오답 복습 완료! 별조각 ${earnedStars}개 획득!</div>
         </div>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           <button class="btn" onclick="renderMainScreen()">📖 단어장으로</button>
-          <button class="btn btn-warning" onclick="switchTab('shop')">🏪 몬스터 간식 주러 가기</button>
+          ${state.wrongWordIds.length > 0 ? `<button class="btn btn-danger" onclick="startWrongNoteQuiz()">🔁 남은 오답(${state.wrongWordIds.length}개) 마저 풀기</button>` : ''}
+          <button class="btn btn-warning" onclick="switchTab('shop')">🏪 몬스터 상점 가기</button>
         </div>
       `;
     }
@@ -1406,7 +1703,7 @@
   }
 
   // =========================================================================
-  // 5. 날짜 이동
+  // 5. 날짜 이동 (16주차 / 4개월 완주 지원)
   // =========================================================================
   function nextSchedule() {
     const state = getCurrentState();
@@ -1419,9 +1716,9 @@
     if (state.day < 6) {
       state.day++;
     } else {
-      const maxSupportedWeeks = 1 + Math.floor((WORD_DATABASE.length - 50) / 30);
+      const maxSupportedWeeks = 16; // 4개월 과정
       if (state.week >= maxSupportedWeeks) {
-        alert(`축하합니다! ${maxSupportedWeeks}주차 모든 커리큘럼을 완주했습니다!`);
+        alert(`🎉 축하합니다! 4개월(16주차) 대장정을 모두 완주했습니다!`);
         return;
       }
       state.week++;
