@@ -67,23 +67,23 @@
       padding: 2px 6px; border-radius: 10px; font-weight: 800; border: 1px solid #FDE68A;
     }
 
-    /* 탭 메뉴 (3탭) */
+    /* 탭 메뉴 (4탭) */
     .tab-menu {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
       background: #F3F4F6; padding: 5px; border-radius: 14px; margin-bottom: 14px;
     }
     .tab-btn {
-      background: transparent; border: none; padding: 11px 6px;
-      border-radius: 10px; font-size: 0.95rem; font-weight: 700; color: #6B7280;
+      background: transparent; border: none; padding: 10px 4px;
+      border-radius: 10px; font-size: 0.88rem; font-weight: 700; color: #6B7280;
       cursor: pointer; transition: all 0.2s; display: flex;
-      align-items: center; justify-content: center; gap: 4px; white-space: nowrap;
+      align-items: center; justify-content: center; gap: 3px; white-space: nowrap;
     }
     .tab-btn.active {
       background: white; color: var(--primary); box-shadow: 0 2px 8px rgba(0,0,0,0.06);
     }
     .badge-counter-pill {
-      background: #FEF3C7; color: #D97706; font-size: 0.75rem;
-      padding: 2px 6px; border-radius: 99px; font-weight: 800;
+      background: #FEF3C7; color: #D97706; font-size: 0.72rem;
+      padding: 1px 5px; border-radius: 99px; font-weight: 800;
     }
 
     .status-bar {
@@ -97,6 +97,7 @@
       padding: 13px 20px; border-radius: 12px; font-size: 1rem; font-weight: 700;
       cursor: pointer; transition: all 0.15s; display: inline-flex;
       align-items: center; justify-content: center; gap: 6px; touch-action: manipulation;
+      white-space: nowrap;
     }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { background: #CBD5E1; color: #64748B; cursor: not-allowed; transform: none; }
@@ -106,7 +107,12 @@
     .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
 
     /* 단어 리스트 */
-    .word-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 24px; }
+    .daily-guide-box {
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 14px; text-align: center;
+      font-size: 0.9rem; font-weight: 700; color: #374151; line-height: 1.55;
+    }
+    .word-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 18px; }
     .word-card {
       border: 1px solid #E5E7EB; border-radius: 14px; padding: 14px 16px;
       display: flex; justify-content: space-between; align-items: center; background: #FAFAFA; gap: 12px;
@@ -116,8 +122,10 @@
     .badge { font-size: 0.72rem; padding: 3px 7px; border-radius: 6px; font-weight: 700; white-space: nowrap; }
     .badge-new { background: #DBEAFE; color: #1E40AF; }
     .badge-review { background: #FEF3C7; color: #92400E; }
+    .badge-hard { background: #EDE9FE; color: #5B21B6; }
+    .badge-hidden { background: #FCE7F3; color: #BE185D; }
     .word-ko { font-size: 1.02rem; color: #4B5563; font-weight: 600; }
-    .word-ex { font-size: 0.85rem; color: #6B7280; font-style: italic; margin-top: 2px; }
+    .word-ex { font-size: 0.85rem; color: #6B7280; font-style: italic; margin-top: 2px; line-height: 1.4; }
     .sound-btn {
       background: #E0E7FF; color: var(--primary); border: none;
       width: 46px; height: 46px; border-radius: 50%; font-size: 1.2rem;
@@ -125,10 +133,63 @@
     }
     .sound-btn:active { transform: scale(0.92); background: #C7D2FE; }
 
-    /* 칭찬 스티커판 (내 몬스터 상태창 & 별 조각 상태창 분리) */
-    .reward-summary-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px;
+    /* 일일 퀘스트 하단 시작 버튼 영역 */
+    .bottom-quest-cta {
+      margin-top: 8px;
+      margin-bottom: 8px;
     }
+
+    /* 동사 3단 변화 쇼트 게임 전용 스타일 */
+    .verb-banner {
+      background: linear-gradient(135deg, #0EA5E9 0%, #6366F1 100%);
+      color: white; border-radius: 18px; padding: 20px 16px; margin-bottom: 18px;
+      text-align: center; box-shadow: 0 8px 20px rgba(99, 102, 241, 0.25);
+      line-height: 1.55;
+    }
+    .verb-progress-bar {
+      background: rgba(255,255,255,0.25); height: 10px; border-radius: 99px;
+      overflow: hidden; margin: 12px 0 8px 0;
+    }
+    .verb-progress-fill {
+      background: #FDE047; height: 100%; border-radius: 99px; transition: width 0.4s;
+    }
+    .verb-forms-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      margin-top: 8px; width: 100%;
+    }
+    .verb-form-pill {
+      background: white; border: 1px solid #E5E7EB; border-radius: 10px;
+      padding: 8px 4px; text-align: center;
+    }
+    .verb-form-pill .tense-label { font-size: 0.7rem; color: #6B7280; font-weight: 700; display: block; }
+    .verb-form-pill .tense-word { font-size: 1.05rem; font-weight: 900; color: #1E1B4B; }
+    .verb-form-pill.blank-box { border: 2px dashed var(--primary); background: #EEF2FF; }
+    .verb-form-pill.blank-box .tense-word { color: var(--primary); }
+
+    /* 동사 오답 정리 박스 */
+    .wrong-review-box {
+      background: #FEF2F2; border: 2px solid #FECACA; border-radius: 16px;
+      padding: 16px; margin: 16px 0; text-align: left;
+    }
+    .wrong-review-title {
+      font-size: 0.98rem; font-weight: 900; color: #991B1B;
+      margin-bottom: 10px; text-align: center;
+    }
+    .wrong-review-item {
+      background: white; border-radius: 10px; padding: 10px 12px;
+      margin-bottom: 8px; border: 1px solid #FEE2E2;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .wrong-review-item:last-child { margin-bottom: 0; }
+
+    .retry-hearts {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #FEF2F2; color: #DC2626; padding: 4px 12px;
+      border-radius: 99px; font-size: 0.85rem; font-weight: 800; margin-bottom: 10px;
+    }
+
+    /* 칭찬 스티커판 */
+    .reward-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 22px; }
     .summary-card {
       border-radius: 18px; padding: 18px 14px; text-align: center;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -138,16 +199,10 @@
     .summary-card.star-box { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); color: white; }
     .summary-card .label { font-size: 0.88rem; font-weight: 700; opacity: 0.92; margin-bottom: 6px; }
     .summary-card .num { font-size: 1.5rem; font-weight: 900; display: flex; align-items: center; gap: 6px; }
-    .summary-card .sub-info {
-      font-size: 0.78rem; margin-top: 6px; background: rgba(255,255,255,0.2);
-      padding: 3px 10px; border-radius: 99px; font-weight: 700;
-    }
+    .summary-card .sub-info { font-size: 0.78rem; margin-top: 6px; background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 99px; font-weight: 700; }
 
     .sticker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
-    .sticker-card {
-      border: 2px solid #E5E7EB; border-radius: 16px; padding: 16px 10px;
-      text-align: center; background: #F9FAFB; position: relative; overflow: hidden;
-    }
+    .sticker-card { border: 2px solid #E5E7EB; border-radius: 16px; padding: 16px 10px; text-align: center; background: #F9FAFB; position: relative; overflow: hidden; }
     .sticker-card.unlocked { background: linear-gradient(180deg, #FFFFFF 0%, #FEFCE8 100%); border-color: #FBBF24; }
     .sticker-card.perfect { border: 3px solid #F59E0B; background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%); }
     .perfect-label { position: absolute; top: 8px; right: -28px; background: #EF4444; color: white; font-size: 0.65rem; font-weight: 900; padding: 3px 30px; transform: rotate(45deg); }
@@ -166,7 +221,7 @@
     }
     .pet-speech-bubble {
       background: white; color: #1F2937; padding: 10px 18px;
-      border-radius: 20px; font-weight: 800; font-size: 0.95rem;
+      border-radius: 20px; font-weight: 800; font-size: 0.95rem; line-height: 1.45;
       display: inline-block; margin-bottom: 14px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.06); position: relative;
     }
@@ -186,31 +241,22 @@
       30% { transform: translateY(-24px) scale(1.14); }
       60% { transform: translateY(-6px) scale(0.95); }
     }
-    .pet-stats-row {
-      display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap;
-    }
-    .pet-stat-pill {
-      background: white; padding: 6px 14px; border-radius: 99px;
-      font-size: 0.85rem; font-weight: 800; color: #4338CA;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
-    }
+    .pet-stats-row { display: flex; justify-content: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .pet-stat-pill { background: white; padding: 6px 14px; border-radius: 99px; font-size: 0.85rem; font-weight: 800; color: #4338CA; box-shadow: 0 2px 5px rgba(0,0,0,0.04); }
 
-    .shop-section-title {
-      font-size: 1.05rem; font-weight: 800; color: #1F2937;
-      margin: 22px 0 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 6px;
-    }
+    .shop-section-title { font-size: 1.02rem; font-weight: 800; color: #1F2937; margin: 22px 0 10px 0; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
     .shop-item-card {
       border: 2px solid #E5E7EB; border-radius: 16px; padding: 14px;
       background: #FFFFFF; display: flex; flex-direction: column;
-      align-items: center; text-align: center; justify-content: space-between;
-      transition: all 0.15s;
+      align-items: center; text-align: center; justify-content: space-between; transition: all 0.15s;
     }
     .shop-item-card.equipped { border-color: var(--primary); background: #F5F3FF; }
+    .shop-item-card.hidden-card { border-color: #F472B6; background: linear-gradient(180deg, #FFFFFF 0%, #FDF2F8 100%); }
     .shop-item-icon { font-size: 2.4rem; margin-bottom: 6px; }
     .shop-item-name { font-weight: 800; font-size: 0.95rem; color: #111827; }
-    .shop-item-desc { font-size: 0.78rem; color: #6B7280; margin: 4px 0 10px 0; }
+    .shop-item-desc { font-size: 0.78rem; color: #6B7280; margin: 4px 0 10px 0; line-height: 1.35; }
 
     .color-swatch {
       width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 8px auto;
@@ -219,7 +265,7 @@
     }
 
     /* 축하 박스 */
-    .new-badge-celebration, .daily-reward-celebration { border-radius: 18px; padding: 20px; margin: 16px auto; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .new-badge-celebration, .daily-reward-celebration { border-radius: 18px; padding: 20px 14px; margin: 16px auto; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); line-height: 1.5; }
     .new-badge-celebration { background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%); border: 3px solid #F59E0B; }
     .daily-reward-celebration { background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%); border: 3px solid #10B981; }
     @keyframes popIn { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
@@ -237,7 +283,7 @@
     }
 
     .quiz-prompt {
-      font-size: clamp(1.5rem, 6vw, 2.1rem); font-weight: 800; margin: 16px 0;
+      font-size: clamp(1.5rem, 6vw, 2.1rem); font-weight: 800; margin: 14px 0;
       color: #111827; min-height: 60px; display: flex; align-items: center;
       justify-content: center; flex-direction: column; gap: 12px; word-break: break-word;
     }
@@ -261,13 +307,14 @@
     }
     .spell-input:focus { border-color: var(--primary); }
 
-    .feedback-msg { margin-top: 18px; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 0.98rem; }
+    .feedback-msg { margin-top: 18px; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 0.98rem; line-height: 1.45; }
     .feedback-correct { background: #D1FAE5; color: #065F46; }
+    .feedback-retry { background: #FEF3C7; color: #92400E; animation: shake 0.35s; }
     .feedback-wrong { background: #FEE2E2; color: #991B1B; animation: shake 0.4s; }
     @keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-5px);} 75% {transform: translateX(5px);} }
 
     .nav-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 16px; border-top: 1px solid #E5E7EB; flex-wrap: wrap; gap: 10px; }
-    .wrong-alert-box { background: #FEF2F2; border: 2px solid #FCA5A5; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .wrong-alert-box { background: #FEF2F2; border: 2px solid #FCA5A5; border-radius: 14px; padding: 14px 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; line-height: 1.45; }
 
     #confetti-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9999; overflow: hidden; display: none; }
     .confetti-piece { position: absolute; width: 10px; height: 20px; background: #ffd300; top: -20px; opacity: 0; }
@@ -277,17 +324,14 @@
       body { padding: 8px; }
       .app-container { padding: 18px 14px; border-radius: 18px; margin-top: 0; }
       h1 { font-size: 1.35rem; margin-bottom: 10px; }
-      .tab-btn { font-size: 0.82rem; padding: 10px 4px; }
-      .status-bar { font-size: 0.85rem; padding: 10px 12px; }
+      .tab-btn { font-size: 0.76rem; padding: 10px 2px; flex-direction: column; gap: 2px; }
+      .status-bar { font-size: 0.84rem; padding: 10px 12px; justify-content: center; text-align: center; }
       .wrong-alert-box { flex-direction: column; text-align: center; }
       .wrong-alert-box .btn { width: 100%; }
 
       .reward-summary-grid { grid-template-columns: 1fr; gap: 10px; }
       .summary-card { padding: 16px 12px; }
       .summary-card .num { font-size: 1.45rem; }
-
-      #main-view > div:first-child { flex-direction: column; align-items: stretch !important; gap: 10px; text-align: center; }
-      #main-view > div:first-child .btn { width: 100%; }
 
       .options-grid { grid-template-columns: 1fr; gap: 10px; }
       .option-btn { padding: 14px; font-size: 1rem; min-height: 52px; }
@@ -302,10 +346,10 @@
       .sticker-icon { font-size: 2.2rem; }
       .sticker-title { font-size: 0.88rem; }
 
-      .nav-controls { flex-direction: column-reverse; align-items: stretch; }
-      .nav-controls > div { display: flex; width: 100%; justify-content: space-between; }
+      .nav-controls { flex-direction: column; align-items: stretch; }
       .nav-controls > button { width: 100%; }
-      #next-day-btn { flex: 1; }
+      .nav-controls > div { display: flex; width: 100%; justify-content: space-between; gap: 8px; }
+      #prev-day-btn { flex: 1; }
     }
   </style>
 </head>
@@ -324,16 +368,19 @@
       <button class="profile-add-btn" onclick="addNewProfile()">+ 추가</button>
     </div>
 
-    <!-- 상단 탭 (3개) -->
+    <!-- 상단 탭 (4개) -->
     <div class="tab-menu">
       <button class="tab-btn active" id="tab-study" onclick="switchTab('study')">
         📖 일일 퀘스트
       </button>
+      <button class="tab-btn" id="tab-verb" onclick="switchTab('verb')">
+        ⚡ 동사 게임
+      </button>
       <button class="tab-btn" id="tab-rewards" onclick="switchTab('rewards')">
-        🏅 스티커 도감 <span class="badge-counter-pill" id="badge-count-pill">0</span>
+        🏅 스티커 <span class="badge-counter-pill" id="badge-count-pill">0</span>
       </button>
       <button class="tab-btn" id="tab-shop" onclick="switchTab('shop')">
-        🏪 몬스터 상점 <span class="badge-counter-pill" id="star-count-pill">⭐0</span>
+        🏪 상점 <span class="badge-counter-pill" id="star-count-pill">⭐0</span>
       </button>
     </div>
 
@@ -346,8 +393,8 @@
   <!-- 오답 복습 알림 배너 -->
   <div id="wrong-banner" class="wrong-alert-box" style="display: none;">
     <div>
-      <strong style="color: #991B1B; font-size: 1.05rem;">🚨 물리쳐야 할 오답 몬스터가 <span id="wrong-count">0</span>마리!</strong>
-      <div style="font-size: 0.85rem; color: #B91C1C; margin-top: 4px;">다음 날로 넘어가기 전에 완벽히 복습해 보세요.</div>
+      <strong style="color: #991B1B; font-size: 1rem;">🚨 물리쳐야 할 오답 몬스터가 <span id="wrong-count">0</span>마리!</strong>
+      <div style="font-size: 0.85rem; color: #B91C1C; margin-top: 4px;">다음 날로 넘어가기 전에<br>완벽히 복습해 보세요.</div>
     </div>
     <button class="btn btn-danger" onclick="startWrongNoteQuiz()">오답 시험보기</button>
   </div>
@@ -355,19 +402,19 @@
   <!-- 메인 콘텐츠 영역 -->
   <div id="main-view"></div>
 
-  <!-- 하단 컨트롤 -->
+  <!-- 하단 컨트롤 (다음 날로 이동 ↔ 이전 날 위치 교체 완료) -->
   <div class="nav-controls" id="footer-controls">
-    <button class="btn btn-outline" onclick="prevSchedule()">◀ 이전 날</button>
+    <button class="btn" id="next-day-btn" onclick="nextSchedule()">다음 날로 이동 ▶</button>
     <div style="display:flex; gap: 8px;">
-      <button class="btn btn-outline" style="font-size: 0.8rem; padding: 8px 12px;" onclick="resetCurrentProfileData()">초기화</button>
-      <button class="btn" id="next-day-btn" onclick="nextSchedule()">다음 날로 이동 ▶</button>
+      <button class="btn btn-outline" style="font-size: 0.82rem; padding: 8px 12px;" onclick="resetCurrentProfileData()">초기화</button>
+      <button class="btn btn-outline" id="prev-day-btn" onclick="prevSchedule()">◀ 이전 날</button>
     </div>
   </div>
 </div>
 
 <script>
   // =========================================================================
-  // 0. 사운드 엔진 (꼬마 드래곤 이상 진화 및 모바일 연속 터치 시 먹통 방지 완벽 패치)
+  // 0. 사운드 엔진
   // =========================================================================
   let audioCtx = null;
 
@@ -383,7 +430,6 @@
     return audioCtx;
   }
 
-  // 화면 어디든 첫 터치 시 오디오 잠금 해제
   document.addEventListener('pointerdown', () => { getReadyAudioContext(); }, { passive: true });
 
   function playSFX(type) {
@@ -400,8 +446,8 @@
 
         if (type === 'correct') {
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(587.33, now); // D5
-          osc.frequency.exponentialRampToValueAtTime(880, now + 0.14); // A5
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.14);
           gainNode.gain.setValueAtTime(0.18, now);
           gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
           osc.start(now); osc.stop(now + 0.25);
@@ -413,7 +459,6 @@
           gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
           osc.start(now); osc.stop(now + 0.3);
         } else if (type === 'poke') {
-          // 몬스터 터치 시 귀엽게 뿅! 튀는 소리
           osc.type = 'sine';
           osc.frequency.setValueAtTime(380, now);
           osc.frequency.exponentialRampToValueAtTime(760, now + 0.11);
@@ -422,7 +467,6 @@
           gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
           osc.start(now); osc.stop(now + 0.22);
         } else if (type === 'eat') {
-          // 냠냠 간식 먹는 3단 효과음
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(420, now);
           osc.frequency.setValueAtTime(620, now + 0.08);
@@ -431,7 +475,6 @@
           gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
           osc.start(now); osc.stop(now + 0.32);
         } else if (type === 'color') {
-          // 마법 염색 효과음
           osc.type = 'sine';
           osc.frequency.setValueAtTime(440, now);
           osc.frequency.exponentialRampToValueAtTime(1100, now + 0.28);
@@ -455,9 +498,7 @@
       } else {
         doPlay();
       }
-    } catch (e) {
-      console.error("Audio Play Error:", e);
-    }
+    } catch (e) {}
   }
 
   function fireConfetti() {
@@ -484,7 +525,64 @@
   }
 
   // =========================================================================
-  // 1. 4개월(16주차) 배지 카탈로그, 상점 아이템(간식 10종 / 꾸미기 10종 / 염색 8종)
+  // 1. 불규칙 동사 3단 변화 데이터 (45개, hard: 자주 쓰이거나 어려운 필수 동사)
+  // =========================================================================
+  const VERB_DATABASE = [
+    { id: 1, v1: "go", v2: "went", v3: "gone", ko: "가다", hard: true },
+    { id: 2, v1: "eat", v2: "ate", v3: "eaten", ko: "먹다", hard: true },
+    { id: 3, v1: "see", v2: "saw", v3: "seen", ko: "보다", hard: true },
+    { id: 4, v1: "do", v2: "did", v3: "done", ko: "하다", hard: true },
+    { id: 5, v1: "make", v2: "made", v3: "made", ko: "만들다", hard: false },
+    { id: 6, v1: "take", v2: "took", v3: "taken", ko: "가져가다, 타다", hard: true },
+    { id: 7, v1: "come", v2: "came", v3: "come", ko: "오다", hard: false },
+    { id: 8, v1: "give", v2: "gave", v3: "given", ko: "주다", hard: true },
+    { id: 9, v1: "write", v2: "wrote", v3: "written", ko: "쓰다", hard: true },
+    { id: 10, v1: "buy", v2: "bought", v3: "bought", ko: "사다", hard: true },
+    { id: 11, v1: "find", v2: "found", v3: "found", ko: "찾다", hard: false },
+    { id: 12, v1: "know", v2: "knew", v3: "known", ko: "알다", hard: true },
+    { id: 13, v1: "speak", v2: "spoke", v3: "spoken", ko: "말하다", hard: true },
+    { id: 14, v1: "drink", v2: "drank", v3: "drunk", ko: "마시다", hard: true },
+    { id: 15, v1: "swim", v2: "swam", v3: "swum", ko: "수영하다", hard: true },
+    { id: 16, v1: "sing", v2: "sang", v3: "sung", ko: "노래하다", hard: false },
+    { id: 17, v1: "run", v2: "ran", v3: "run", ko: "달리다", hard: false },
+    { id: 18, v1: "begin", v2: "began", v3: "begun", ko: "시작하다", hard: true },
+    { id: 19, v1: "break", v2: "broke", v3: "broken", ko: "깨뜨리다", hard: true },
+    { id: 20, v1: "choose", v2: "chose", v3: "chosen", ko: "고르다", hard: true },
+    { id: 21, v1: "drive", v2: "drove", v3: "driven", ko: "운전하다", hard: true },
+    { id: 22, v1: "fall", v2: "fell", v3: "fallen", ko: "떨어지다", hard: true },
+    { id: 23, v1: "fly", v2: "flew", v3: "flown", ko: "날다", hard: true },
+    { id: 24, v1: "forget", v2: "forgot", v3: "forgotten", ko: "잊다", hard: true },
+    { id: 25, v1: "grow", v2: "grew", v3: "grown", ko: "자라다", hard: false },
+    { id: 26, v1: "hide", v2: "hid", v3: "hidden", ko: "숨다, 숨기다", hard: true },
+    { id: 27, v1: "keep", v2: "kept", v3: "kept", ko: "지키다, 유지하다", hard: false },
+    { id: 28, v1: "leave", v2: "left", v3: "left", ko: "떠나다", hard: false },
+    { id: 29, v1: "lose", v2: "lost", v3: "lost", ko: "잃어버리다", hard: false },
+    { id: 30, v1: "meet", v2: "met", v3: "met", ko: "만나다", hard: false },
+    { id: 31, v1: "read", v2: "read", v3: "read", ko: "읽다", hard: true, tts: "read, red, red", p1: "[riːd]", p2: "[rɛd]", p3: "[rɛd]" },
+    { id: 32, v1: "ride", v2: "rode", v3: "ridden", ko: "타다", hard: true },
+    { id: 33, v1: "ring", v2: "rang", v3: "rung", ko: "울리다", hard: false },
+    { id: 34, v1: "say", v2: "said", v3: "said", ko: "말하다", hard: false },
+    { id: 35, v1: "sell", v2: "sold", v3: "sold", ko: "팔다", hard: false },
+    { id: 36, v1: "send", v2: "sent", v3: "sent", ko: "보내다", hard: false },
+    { id: 37, v1: "sit", v2: "sat", v3: "sat", ko: "앉다", hard: false },
+    { id: 38, v1: "sleep", v2: "slept", v3: "slept", ko: "자다", hard: false },
+    { id: 39, v1: "teach", v2: "taught", v3: "taught", ko: "가르치다", hard: true },
+    { id: 40, v1: "tell", v2: "told", v3: "told", ko: "말해주다", hard: false },
+    { id: 41, v1: "think", v2: "thought", v3: "thought", ko: "생각하다", hard: true },
+    { id: 42, v1: "throw", v2: "threw", v3: "thrown", ko: "던지다", hard: true },
+    { id: 43, v1: "wake", v2: "woke", v3: "woken", ko: "깨어나다", hard: true },
+    { id: 44, v1: "wear", v2: "wore", v3: "worn", ko: "입다, 쓰다", hard: true },
+    { id: 45, v1: "win", v2: "won", v3: "won", ko: "이기다", hard: false }
+  ];
+
+  const HIDDEN_ITEMS = [
+    { id: 'hidden_unicorn', name: '유니콘 뿔', icon: '🦄', reqCorrect: 15, desc: '동사 게임 누적 15개 정답 보상!' },
+    { id: 'hidden_bolt', name: '번개 수호 오라', icon: '⚡', reqCorrect: 35, desc: '동사 게임 누적 35개 정답 보상!' },
+    { id: 'hidden_ufo', name: '미니 우주선', icon: '🛸', reqCorrect: 60, desc: '동사 게임 누적 60개 정답 보상!' }
+  ];
+
+  // =========================================================================
+  // 2. 배지 카탈로그, 상점 아이템 & 1~16주차 영단어 데이터
   // =========================================================================
   const BADGE_CATALOG = [
     { week: 1, icon: "🌱", title: "새싹 영단어 탐험가" },
@@ -505,7 +603,6 @@
     { week: 16, icon: "🎓", title: "우리집 voca 명예의 전당" }
   ];
 
-  // 간식 코너 10종
   const SHOP_FOODS = [
     { id: 'berry', name: '달콤 딸기', icon: '🍓', cost: 5, exp: 10, desc: '애정도 +10', msg: '새콤달콤해서 정말 맛있어! 🍓' },
     { id: 'donut', name: '초코 도넛', icon: '🍩', cost: 8, exp: 18, desc: '애정도 +18', msg: '초콜릿이 듬뿍 발라져 있네! 🍩' },
@@ -519,7 +616,6 @@
     { id: 'lobster', name: '황제 랍스터', icon: '🦞', cost: 40, exp: 150, desc: '애정도 +150', msg: '전설의 요리까지 먹다니 행복해!! 🦞' }
   ];
 
-  // 꾸미기 아이템 10종
   const SHOP_ACCESSORIES = [
     { id: 'ribbon', name: '깜찍 리본', icon: '🎀', cost: 15, desc: '귀여운 핑크 리본' },
     { id: 'flower', name: '하와이안 꽃', icon: '🌺', cost: 20, desc: '화사한 열대 꽃장식' },
@@ -533,7 +629,6 @@
     { id: 'galaxy', name: '은하수 오라', icon: '🌌', cost: 100, desc: '우주의 기운이 깃든 오라' }
   ];
 
-  // 몬스터 색상 염색 팔레트 (알에서 깨어난 후 변경 가능, 변경 시마다 ⭐15 소모)
   const MONSTER_COLORS = [
     { id: 'default', name: '원래 색상', filter: 'none', cost: 15 },
     { id: 'ruby', name: '루비 핑크', filter: 'hue-rotate(300deg) saturate(1.5)', cost: 15 },
@@ -542,17 +637,10 @@
     { id: 'gold', name: '샤이닝 골드', filter: 'sepia(1) hue-rotate(15deg) saturate(2.5) brightness(1.1)', cost: 15 },
     { id: 'mint', name: '민트 에메랄드', filter: 'hue-rotate(75deg) saturate(1.6)', cost: 15 },
     { id: 'sunset', name: '선셋 오렌지', filter: 'hue-rotate(335deg) saturate(1.9)', cost: 15 },
-    { id: 'dark', name: '다크 나이트', filter: ' contrast(1.4) brightness(0.75) hue-rotate(190deg)', cost: 15 }
+    { id: 'dark', name: '다크 나이트', filter: 'contrast(1.4) brightness(0.75) hue-rotate(190deg)', cost: 15 }
   ];
 
-  // =========================================================================
-  // 1-2. 4개월 완주용(1~16주차) 초등 고학년 필수 영단어 데이터베이스 (총 920단어)
-  // - 1주차: 50개 (ID 1~50)
-  // - 2~3주차: 각 30개 (ID 51~110)
-  // - 4~16주차 (13주간): 하루 20단어(신규 12 + 복습 8)이므로 매주 신규 60개 × 13주 = 780개 (ID 111~890 + 여유분 920까지)
-  // =========================================================================
   const BASE_WORDS_260 = [
-    // 1주차 (1~50)
     { id: 1, en: "environment", ko: "환경", ex: "We must protect our environment." },
     { id: 2, en: "culture", ko: "문화", ex: "Every country has its own culture." },
     { id: 3, en: "experience", ko: "경험", ex: "Traveling gives us great experience." },
@@ -603,8 +691,6 @@
     { id: 48, en: "umbrella", ko: "우산", ex: "Take your umbrella because it will rain." },
     { id: 49, en: "season", ko: "계절", ex: "Autumn is my favorite season." },
     { id: 50, en: "volunteer", ko: "봉사하다, 자원봉사자", ex: "We did volunteer work at the nursing home." },
-
-    // 2주차 (51~80)
     { id: 51, en: "communicate", ko: "소통하다", ex: "We use English to communicate with foreigners." },
     { id: 52, en: "information", ko: "정보", ex: "You can find useful information on the internet." },
     { id: 53, en: "smart", ko: "똑똑한", ex: "Dolphins are very smart animals." },
@@ -635,8 +721,6 @@
     { id: 78, en: "curious", ko: "호기심이 많은", ex: "Children are curious about everything." },
     { id: 79, en: "solve", ko: "해결하다, 풀다", ex: "Let's solve this math problem together." },
     { id: 80, en: "discover", ko: "발견하다", ex: "Scientists discover new stars in space." },
-
-    // 3주차 (81~110)
     { id: 81, en: "stomachache", ko: "복통, 배탈", ex: "I ate too much and got a stomachache." },
     { id: 82, en: "headache", ko: "두통", ex: "My mom has a bad headache today." },
     { id: 83, en: "medicine", ko: "약", ex: "Take this medicine after meals." },
@@ -667,8 +751,6 @@
     { id: 108, en: "sometimes", ko: "가끔", ex: "Sometimes we eat dinner at a restaurant." },
     { id: 109, en: "always", ko: "항상, 언제나", ex: "She always smiles brightly." },
     { id: 110, en: "regularly", ko: "규칙적으로", ex: "You should water the plants regularly." },
-
-    // ID 111 ~ 260
     { id: 111, en: "subject", ko: "과목, 주제", ex: "Math is a very interesting subject." },
     { id: 112, en: "dictionary", ko: "사전", ex: "Look up the new word in the dictionary." },
     { id: 113, en: "assignment", ko: "과제, 숙제", ex: "We have a history assignment this weekend." },
@@ -821,7 +903,6 @@
     { id: 260, en: "congratulate", ko: "축하하다", ex: "We gathered to congratulate her on winning the prize." }
   ];
 
-  // ID 261 ~ 920 (4개월/16주차 완주용 초등 고학년~중1 필수 확장 영단어 660개 압축 내장)
   const EXTRA_WORDS_RAW = [
     "ability:능력", "abundant:풍부한", "academy:학원, 학술원", "accept:받아들이다", "access:접근하다", "accompany:동행하다", "accomplish:성취하다", "accurate:정확한", "accuse:비난하다", "ache:아프다, 통증",
     "acquire:얻다, 습득하다", "active:활동적인", "actual:실제의", "adapt:적응하다", "addict:중독되다", "addition:추가, 덧셈", "address:주소, 연설하다", "adequate:적절한", "adjust:조절하다", "admire:존경하다, 감탄하다",
@@ -836,11 +917,11 @@
     "arm:팔, 무장하다", "army:군대, 육군", "around:주위에, 약", "arrange:정리하다, 마련하다", "arrest:체포하다", "arrival:도착", "arrow:화살, 화살표", "article:기사, 물품", "artificial:인공의", "artist:예술가, 화가",
     "ash:재", "ashamed:부끄러워하는", "aside:한쪽에", "asleep:잠이 든", "aspect:측면, 양상", "assemble:모으다, 조립하다", "assist:돕다", "assistant:조수, 보조원", "associate:연관짓다, 동료", "assume:추정하다, 맡다",
     "assure:보장하다, 안심시키다", "astonish:깜짝 놀라게 하다", "attach:붙이다, 첨부하다", "attack:공격하다", "attempt:시도하다", "attend:참석하다, 다니다", "attitude:태도, 자세", "attract:끌어들이다, 매혹하다", "attractive:매력적인", "auction:경매",
-    "audio:오디오, 소리의", "Avenue:거리, 대로", "average:평균, 보통의", "avoid:피하다", "awake:깨어있는", "award:상, 수여하다", "aware:알고 있는", "awful:끔찍한, 지독한", "awkward:어색한, 서투른", "background:배경",
+    "audio:오디오, 소리의", "avenue:거리, 대로", "average:평균, 보통의", "avoid:피하다", "awake:깨어있는", "award:상, 수여하다", "aware:알고 있는", "awful:끔찍한, 지독한", "awkward:어색한, 서투른", "background:배경",
     "backward:뒤로, 거꾸로", "bacteria:박테리아, 세균", "badminton:배드민턴", "balance:균형", "balcony:발코니, 베란다", "bald:대머리의", "balloon:풍선", "bamboo:대나무", "ban:금지하다", "band:밴드, 띠",
     "bandage:붕대, 반창고", "bang:쾅 하는 소리", "bank:은행, 강둑", "bankrupt:파산한", "banner:현수막, 배너", "bar:막대기, 매장", "barbecue:바비큐", "barber:이발사", "bare:벌거벗은, 노출된", "barely:간신히, 가까스로",
     "bargain:특가품, 흥정하다", "bark:짖다, 나무껍질", "barn:헛간, 외양간", "acorn:도토리", "barrier:장벽, 장애물", "base:기초, 본부", "baseball:야구", "basement:지하실", "basic:기본적인", "basin:세면대, 분지",
-    "basket:바구니", "basketball:농구", "bat:방망이, 박쥐", "bath:목욕", "bathroom:욕실, 화장실", "battle:전투, 싸움", "bay:만(바다)", "beach:해변, 바닷가", "bead:구슬", "Zebra:얼룩말",
+    "basket:바구니", "basketball:농구", "bat:방망이, 박쥐", "bath:목욕", "bathroom:욕실, 화장실", "battle:전투, 싸움", "bay:만(바다)", "beach:해변, 바닷가", "bead:구슬", "zebra:얼룩말",
     "beam:광선, 기둥", "bean:콩", "bear:곰, 참다", "beard:턱수염", "beast:짐승, 야수", "beat:이기다, 두드리다", "beauty:아름다움, 미인", "become:~이 되다", "beef:소고기", "beetle:딱정벌레",
     "beg:간청하다, 구걸하다", "begin:시작하다", "behalf:이익, 대표하여", "behave:행동하다, 예의를 갖추다", "behavior:행동, 태도", "behind:~뒤에", "belief:믿음, 신념", "believe:믿다", "bell:종, 방울", "belong:속하다",
     "below:~아래에", "belt:벨트, 허리띠", "bench:벤치, 긴 의자", "bend:구부리다", "beneath:~의 바로 아래에", "benefit:이익, 혜택", "ripen:익다", "beside:~옆에", "besides:게다가, ~외에", "bet:내기하다, 확신하다",
@@ -852,7 +933,7 @@
     "bottom:바닥, 맨 아래", "bounce:튀다, 뛰어오르다", "bound:향하는, 얽매인", "boundary:경계, 한계", "bow:절하다, 활, 리본", "bowl:그릇, 사발", "box:상자", "brain:뇌, 두뇌", "brake:브레이크, 제동", "branch:나뭇가지, 지점",
     "brand:상표, 브랜드", "brave:용감한", "bravery:용기", "bread:빵", "break:깨다, 휴식", "breakfast:아침식사", "breast:가슴", "breath:숨, 호흡", "breathe:숨을 쉬다", "breeze:산들바람, 미풍",
     "brick:벽돌", "bride:신부", "bridge:다리, 교량", "brief:간단한, 짧은", "bright:밝은, 영리한", "brilliant:훌륭한, 눈부신", "bring:가져오다", "broad:넓은", "broadcast:방송하다", "broom:빗자루",
-    "brother:형제", "brow:이마, 눈썹", "brown:갈색", "brush:붓, 솔질하다", "bubble:거품, 비눗방울", "bucket:양동이", "Acorns:도토리들", "budget:예산", "buffalo:물소, 버팔로", "bug:벌레, 오류",
+    "brother:형제", "brow:이마, 눈썹", "brown:갈색", "brush:붓, 솔질하다", "bubble:거품, 비눗방울", "bucket:양동이", "acorns:도토리들", "budget:예산", "buffalo:물소, 버팔로", "bug:벌레, 오류",
     "build:짓다, 만들다", "bulb:전구, 알뿌리", "bulk:크기, 대량", "bull:황소", "bullet:총알", "bully:괴롭히다, 약자 괴롭히는 사람", "bump:부딪치다, 혹", "bunch:다발, 송이", "bundle:꾸러미, 묶음", "burden:부담, 짐",
     "bureau:국, 사무소", "burglar:강도, 빈집털이", "burn:타다, 화상", "burst:터지다, 폭발하다", "bury:묻다, 매장하다", "bush:덤불, 관목", "business:사업, 일", "busy:바쁜", "butcher:정육점 주인", "butter:버터",
     "butterfly:나비", "button:단추, 버튼", "buzz:윙윙거리다", "cab:택시, 운전석", "cabbage:양배추", "cabin:오두막, 객실", "cabinet:장식장, 내각", "cable:케이블, 전선", "cactus:선인장", "cafe:카페",
@@ -864,61 +945,71 @@
     "casual:평상시의, 우연한", "catalog:목록, 카탈로그", "catch:잡다", "category:범주, 부문", "cattle:소, 가축", "cause:원인, 일으키다", "caution:주의, 조심", "cave:동굴", "cease:중단하다, 그치다", "ceiling:천장",
     "celebrate:축하하다, 기념하다", "celebrity:유명인, 연예인", "cell:세포, 작은 방", "cellar:지하실", "cement:시멘트", "cemetery:묘지", "center:중심, 센터", "central:중심의, 핵심적인", "century:세기, 100년", "ceramic:도자기의",
     "cereal:시리얼, 곡물", "ceremony:의식, 기념식", "certain:확실한, 어떤", "certainly:틀림없이, 물론", "certificate:증명서, 자격증", "chain:사슬, 체인점", "chair:의자", "chairman:의장, 회장", "chalk:분필", "chamber:방, 회의실",
-    "champion:챔피언, 우승자", "championship:선수권 대회", "chance:기회, 가능성", "change:바꾸다, 변화, 거스름돈", "channel:채널, 해협", "chaos:혼돈, 대혼란", "chapter:장(책), 시기", "charcoal:숯, 목탄", "charge:요금, 충전하다, 책임", "charm:매력, 부적",
+    "champion:챔피언, 우승자", "championship:선수권 대회", "chance:기회, 가능성", "change:바꾸다, 변화", "channel:채널, 해협", "chaos:혼돈, 대혼란", "chapter:장(책), 시기", "charcoal:숯, 목탄", "charge:요금, 충전하다", "charm:매력, 부적",
     "charming:매력적인", "chart:도표, 차트", "chase:뒤쫓다, 추적", "chat:수다를 떨다, 채팅", "cheat:속이다, 부정행위하다", "check:확인하다, 수표", "cheek:뺨, 볼", "cheerful:쾌활한, 명랑한", "cheese:치즈", "chemical:화학의, 화학물질",
     "chemistry:화학", "cheque:수표", "cherry:체리, 벚나무", "chess:체스", "chest:가슴, 큰 상자", "chew:씹다", "chick:병아리", "chicken:닭, 치킨", "chief:우두머리, 주요한", "child:아이, 어린이",
     "childhood:어린 시절", "chill:냉기, 차갑게 하다", "chilly:쌀쌀한", "chimney:굴뚝", "chimpanzee:침팬지", "chin:턱", "chip:조각, 칩", "chocolate:초콜릿", "choice:선택", "choir:합창단, 성가대",
     "choke:숨이 막히다", "chop:썰다, 패다", "chopstick:젓가락", "chorus:합창, 후렴", "church:교회", "cigarette:담배", "cinema:영화관", "circle:원, 동그라미", "circuit:회로, 순회", "circulate:순환하다, 유포하다",
     "circumstance:상황, 환경", "circus:서커스", "cite:인용하다", "city:도시", "civil:시민의, 민간의", "civilization:문명", "claim:주장하다, 요구하다", "clap:박수를 치다", "clarify:명확하게 하다", "clash:충돌하다",
     "clasp:움켜쥐다, 버클", "class:수업, 학급, 계층", "classic:고전의, 일류의", "classical:클래식의, 고전적인", "classify:분류하다", "classmate:반 친구, 급우", "classroom:교실", "clause:조항, 절(문법)", "claw:발톱, 집게발", "clay:점토, 찰흙",
-    "clean:깨끗한, 청소하다", "clear:맑은, 분명한, 치우다", "clerk:점원, 사무원", "clever:영리한, 기발한", "click:딸깍 소리내다, 클릭하다", "client:고객, 의뢰인", "cliff:절벽, 낭떠러지", "climax:절정, 클라이맥스", "climb:오르다, 등반하다", "cling:매달리다, 고수하다",
+    "clean:깨끗한, 청소하다", "clear:맑은, 분명한", "clerk:점원, 사무원", "clever:영리한, 기발한", "click:딸깍 소리내다", "client:고객, 의뢰인", "cliff:절벽, 낭떠러지", "climax:절정, 클라이맥스", "climb:오르다, 등반하다", "cling:매달리다, 고수하다",
     "clinic:병원, 의과", "clip:클립, 잘라내다", "cloak:망토", "clock:시계", "clone:복제하다", "close:닫다, 가까운", "closet:벽장, 옷장", "cloth:천, 옷감", "clothes:옷, 의복", "cloud:구름",
-    "cloudy:구름 낀, 흐린", "clown:광대, 삐에로", "club:동아리, 클럽, 방망이", "clue:단서, 실마리", "clumsy:서투른, 어설픈", "cluster:무리, 송이", "clutch:꽉 잡다", "coach:코치, 장거리 버스", "coal:석탄", "coarse:거친, 굵은",
+    "cloudy:구름 낀, 흐린", "clown:광대, 삐에로", "club:동아리, 클럽", "clue:단서, 실마리", "clumsy:서투른, 어설픈", "cluster:무리, 송이", "clutch:꽉 잡다", "coach:코치, 장거리 버스", "coal:석탄", "coarse:거친, 굵은",
     "coast:해안, 바닷가", "coaster:롤러코스터, 컵받침", "coat:코트, 외투", "cobweb:거미줄", "cockroach:바퀴벌레", "coconut:코코넛", "code:암호, 규칙, 코드", "coffee:커피", "coffin:관", "coil:고리, 감다",
     "coincidence:우연의 일치", "cold:차가운, 감기", "collapse:무너지다, 붕괴하다", "collar:옷깃, 목걸이", "colleague:동료", "collect:모으다, 수집하다", "collection:수집품, 모음", "college:대학", "collide:충돌하다", "colony:식민지, 군집",
-    "color:색깔, 칠하다", "colorful:다채로운, 화려한", "column:기둥, 칼럼, 세로줄", "comb:빗, 빗질하다", "combat:전투, 싸우다", "combine:결합하다, 겸비하다", "come:오다", "comedy:코미디, 희극", "comet:혜성", "comfort:편안함, 위로하다",
+    "color:색깔, 칠하다", "colorful:다채로운, 화려한", "column:기둥, 칼럼", "comb:빗, 빗질하다", "combat:전투, 싸우다", "combine:결합하다, 겸비하다", "come:오다", "comedy:코미디, 희극", "comet:혜성", "comfort:편안함, 위로하다",
     "comic:웃기는, 만화의", "command:명령하다, 지휘", "commander:사령관, 지휘관", "comment:논평, 의견", "commerce:상업, 무역", "commercial:상업의, 광고방송", "commission:위원회, 수수료", "commit:저지르다, 전념하다", "committee:위원회", "common:흔한, 공통의",
     "companion:동반자, 친구", "company:회사, 함께 있음", "compass:나침반", "compel:강요하다", "compete:경쟁하다, 겨루다", "competent:유능한", "competition:경쟁, 대회", "complain:불평하다, 항의하다", "complaint:불평, 불만", "complete:완성하다, 완전한",
-    "complex:복잡한, 단지", "complicate:복잡하게 만들다", "compliment:칭찬, 칭찬하다", "component:부품, 구성요소", "compose:작곡하다, 구성하다", "composer:작곡가", "compound:화합물, 복합의", "comprehend:이해하다", "comprehensive:포괄적인, 종합적인", "compromise:타협하다, 절충",
+    "complex:복잡한, 단지", "complicate:복잡하게 만들다", "compliment:칭찬, 칭찬하다", "component:부품, 구성요소", "compose:작곡하다, 구성하다", "composer:작곡가", "compound:화합물, 복합의", "comprehend:이해하다", "comprehensive:포괄적인", "compromise:타협하다, 절충",
     "compute:계산하다", "computer:컴퓨터", "comrade:동지, 동료", "conceal:숨기다, 감추다", "conceive:생각해내다, 상상하다", "concept:개념", "concern:걱정, 관심사", "conclude:결론짓다, 끝내다", "conclusion:결론", "concrete:구체적인, 콘크리트",
-    "condemn:규탄하다, 선고하다", "condition:상태, 조건", "conduct:수행하다, 지휘하다, 행동", "conductor:지휘자, 안내원", "cone:원뿔, 솔방울", "conference:회의, 학회", "confess:고백하다, 자백하다", "confidence:자신감, 신뢰", "confine:국한시키다, 가두다", "confirm:확인하다, 확정하다",
+    "condemn:규탄하다, 선고하다", "condition:상태, 조건", "conduct:수행하다, 지휘하다", "conductor:지휘자, 안내원", "cone:원뿔, 솔방울", "conference:회의, 학회", "confess:고백하다, 자백하다", "confidence:자신감, 신뢰", "confine:국한시키다, 가두다", "confirm:확인하다, 확정하다",
     "conflict:갈등, 충돌", "conform:따르다, 순응하다", "confront:직면하다, 맞서다", "confuse:혼란스럽게 하다", "confusion:혼란, 혼동", "congress:의회, 국회", "connect:연결하다", "connection:연결, 관련", "conscience:양심", "conscious:의식하고 있는",
     "consent:동의, 허락하다", "consequence:결과, 중요성", "conservation:보호, 보존", "conservative:보수적인", "consider:고려하다, 생각하다", "considerable:상당한", "considerate:배려심 있는", "consist:이루어져 있다", "consistent:일관된", "console:위로하다, 제어반",
     "constant:끊임없는, 일정한", "constitute:구성하다", "constitution:헌법, 체질", "construct:건설하다, 구성하다", "construction:건설, 공사", "consult:상담하다, 참고하다", "consume:소비하다, 먹다", "consumer:소비자", "contact:연락하다, 접촉", "contain:포함하다, 들어있다",
     "container:용기, 컨테이너", "contemporary:현대의, 동시대의", "content:내용물, 만족하는", "contest:대회, 시합", "context:맥락, 전후사정", "continual:계속되는", "continue:계속하다", "continuous:연속적인", "contract:계약, 수축하다", "contradict:모순되다, 반박하다",
     "contrary:반대의", "contrast:대조, 대비하다", "contribute:기여하다, 기부하다", "control:통제하다, 조절", "controversy:논란, 논쟁", "convenient:편리한", "convention:관습, 집회", "conversation:대화", "convert:전환하다, 바꾸다", "convey:전달하다, 실어나르다",
     "convict:유죄를 선고하다", "convince:확신시키다, 설득하다", "cook:요리하다, 요리사", "cookie:쿠키", "cool:시원한, 멋진", "cooperate:협력하다, 협동하다", "coordinate:조정하다", "cop:경찰관", "cope:대처하다, 극복하다", "copper:구리",
-    "copy:복사하다, 사본", "copyright:저작권", "coral:산호", "cord:줄, 코드", "core:핵심, 중심부", "cork:코르크 마개", "corn:옥수수", "corporation:기업, 법인", "corps:군단, 단", "correspond:일치하다, 서신을 주고받다"
+    "copy:복사하다, 사본", "copyright:저작권", "coral:산호", "cord:줄, 코드", "core:핵심, 중심부", "cork:코르크 마개", "corn:옥수수", "corporation:기업, 법인", "corps:군단, 단", "correspond:일치하다"
   ];
 
   const WORD_DATABASE = [...BASE_WORDS_260];
   EXTRA_WORDS_RAW.forEach((pair, idx) => {
     const [en, ko] = pair.split(':');
-    const newId = 261 + idx;
-    WORD_DATABASE.push({
-      id: newId,
-      en: en.trim(),
-      ko: ko.trim(),
-      ex: `Let's learn the word "${en.trim()}" today.`
-    });
+    WORD_DATABASE.push({ id: 261 + idx, en: en.trim(), ko: ko.trim(), ex: `Let's learn the word "${en.trim()}" today.` });
   });
 
   // =========================================================================
-  // 2. 다마고치 프로필 시스템 & 앱 상태 (기존 데이터 100% 보존 마이그레이션)
+  // 3. 프로필 시스템 & 앱 상태 (기존 데이터 100% 보존)
   // =========================================================================
   let profiles = ["첫째 아이"];
   let currentProfile = "첫째 아이";
   let currentTab = 'study';
   let allProfilesData = {};
-  let petBubbleMessage = "안녕! 오늘도 영단어 퀘스트를 깨서 맛있는 간식을 사줘! 💕";
+  let petBubbleMessage = "안녕! 오늘도 영단어 퀘스트와<br>동사 게임을 깨서 간식을 사줘! 💕";
 
-  let quizSession = { mode: 'daily', questions: [], currentIndex: 0, score: 0, comboCount: 0, wrongIdsInThisQuiz: [] };
+  let currentVerbRoundList = [];
+  let lastVerbMissedQuestions = [];
+
+  let quizSession = {
+    mode: 'daily',
+    questions: [],
+    currentIndex: 0,
+    score: 0,
+    comboCount: 0,
+    retriesLeft: 2,
+    usedAnyRetryInSession: false,
+    wrongIdsInThisQuiz: [],
+    wrongQuestionsInThisQuiz: []
+  };
 
   function getDefaultProfileObj() {
     return {
       week: 1, day: 1, wrongWordIds: [], dailySchedules: {}, weeklyRecords: {},
       stars: 0, perfectWeeks: [], petExp: 0, ownedItems: [], equippedItem: null,
-      monsterColor: 'default'
+      monsterColor: 'default',
+      verbTotalCorrect: 0,
+      verbSeenIds: [],
+      verbWrongIds: []
     };
   }
 
@@ -940,11 +1031,13 @@
       if (pData) {
         try {
           const parsedData = JSON.parse(pData);
-          // 기존 유저 데이터를 절대 덮어쓰지 않고 새로운 속성(monsterColor 등)만 안전하게 병합
           allProfilesData[p] = {
             ...getDefaultProfileObj(),
             ...parsedData,
-            monsterColor: parsedData.monsterColor || 'default'
+            monsterColor: parsedData.monsterColor || 'default',
+            verbTotalCorrect: parsedData.verbTotalCorrect || 0,
+            verbSeenIds: parsedData.verbSeenIds || [],
+            verbWrongIds: parsedData.verbWrongIds || []
           };
         } catch (e) {
           allProfilesData[p] = getDefaultProfileObj();
@@ -979,7 +1072,7 @@
   function getMonsterFilterStyle(profileName = currentProfile) {
     const st = allProfilesData[profileName];
     const badgeCount = getUnlockedBadgeCount(profileName);
-    if (!st || badgeCount < 1) return 'none'; // 알 상태일 때는 염색 미적용
+    if (!st || badgeCount < 1) return 'none';
     const found = MONSTER_COLORS.find(c => c.id === st.monsterColor);
     return found ? found.filter : 'none';
   }
@@ -987,7 +1080,8 @@
   function getEquippedAccessoryIcon(profileName = currentProfile) {
     const st = allProfilesData[profileName];
     if (!st || !st.equippedItem) return '';
-    const found = SHOP_ACCESSORIES.find(a => a.id === st.equippedItem);
+    const allAcc = [...SHOP_ACCESSORIES, ...HIDDEN_ITEMS];
+    const found = allAcc.find(a => a.id === st.equippedItem);
     return found ? found.icon : '';
   }
 
@@ -1000,10 +1094,12 @@
   function switchProfile(profileName) {
     if (!profiles.includes(profileName)) return;
     currentProfile = profileName;
-    petBubbleMessage = `${currentProfile}, 반가워! 오늘도 같이 단어를 외워볼까? 🌟`;
+    currentVerbRoundList = [];
+    petBubbleMessage = `${currentProfile}, 반가워!<br>오늘도 같이 단어를 외워볼까? 🌟`;
     saveGlobalData();
     if (currentTab === 'rewards') renderRewardsScreen();
     else if (currentTab === 'shop') renderShopScreen();
+    else if (currentTab === 'verb') renderVerbGameLobby();
     else renderMainScreen();
   }
 
@@ -1026,19 +1122,16 @@
       delete allProfilesData[profileName];
       if (currentProfile === profileName) currentProfile = profiles[0];
       saveGlobalData();
-      if (currentTab === 'rewards') renderRewardsScreen();
-      else if (currentTab === 'shop') renderShopScreen();
-      else renderMainScreen();
+      switchTab(currentTab);
     }
   }
 
   function resetCurrentProfileData() {
     if (confirm(`[${currentProfile}]의 학습 기록, 스티커, 별 조각을 초기화할까요?`)) {
       allProfilesData[currentProfile] = getDefaultProfileObj();
+      currentVerbRoundList = [];
       saveGlobalData();
-      if (currentTab === 'rewards') renderRewardsScreen();
-      else if (currentTab === 'shop') renderShopScreen();
-      else renderMainScreen();
+      switchTab(currentTab);
     }
   }
 
@@ -1065,17 +1158,18 @@
   function switchTab(tabName) {
     currentTab = tabName;
     document.getElementById('tab-study').classList.toggle('active', tabName === 'study');
+    document.getElementById('tab-verb').classList.toggle('active', tabName === 'verb');
     document.getElementById('tab-rewards').classList.toggle('active', tabName === 'rewards');
     document.getElementById('tab-shop').classList.toggle('active', tabName === 'shop');
 
     if (tabName === 'rewards') renderRewardsScreen();
     else if (tabName === 'shop') renderShopScreen();
+    else if (tabName === 'verb') renderVerbGameLobby();
     else renderMainScreen();
   }
 
   // =========================================================================
-  // 3. 단어 배정 알고리즘 (1~3주차: 하루 10개 / 4~16주차: 하루 20개 [신규 12 + 복습 8])
-  // - 기존 플레이어가 이미 생성한 4주차 이상 캐시 데이터도 20개 미만이면 자동으로 20개로 확장!
+  // 4. 단어 배정 알고리즘
   // =========================================================================
   function getWordsForDay(week, day) {
     const state = getCurrentState();
@@ -1091,11 +1185,9 @@
 
     let result = [];
     if (week === 1) {
-      // 1주차: 하루 10개 신규 (ID 1~50)
       const startIndex = (day - 1) * 10;
       result = WORD_DATABASE.slice(startIndex, startIndex + 10).map(w => ({ id: w.id, isReview: false }));
     } else if (week <= 3) {
-      // 2~3주차: 하루 10개 (신규 6 + 전주 복습 4) (ID 51~110)
       const newStartIndex = 50 + (week - 2) * 30 + (day - 1) * 6;
       const newWords = WORD_DATABASE.slice(newStartIndex, newStartIndex + 6);
       let prevWeekPoolIds = [];
@@ -1105,12 +1197,8 @@
         });
       }
       const shuffledReview = [...prevWeekPoolIds].sort(() => Math.random() - 0.5).slice(0, 4);
-      result = [
-        ...newWords.map(w => ({ id: w.id, isReview: false })),
-        ...shuffledReview.map(id => ({ id: id, isReview: true }))
-      ];
+      result = [...newWords.map(w => ({ id: w.id, isReview: false })), ...shuffledReview.map(id => ({ id: id, isReview: true }))];
     } else {
-      // 4~16주차(4개월): 하루 20개 (신규 12 + 전주 복습 8) (ID 111 ~ 890)
       const newStartIndex = 110 + (week - 4) * 60 + (day - 1) * 12;
       const newWords = WORD_DATABASE.slice(newStartIndex, newStartIndex + 12);
       let prevWeekPoolIds = [];
@@ -1120,18 +1208,12 @@
         });
       }
       const shuffledReview = [...prevWeekPoolIds].sort(() => Math.random() - 0.5).slice(0, 8);
-      result = [
-        ...newWords.map(w => ({ id: w.id, isReview: false })),
-        ...shuffledReview.map(id => ({ id: id, isReview: true }))
-      ];
+      result = [...newWords.map(w => ({ id: w.id, isReview: false })), ...shuffledReview.map(id => ({ id: id, isReview: true }))];
     }
 
     state.dailySchedules[key] = result;
     saveGlobalData();
-    return result.map(item => ({
-      word: WORD_DATABASE.find(w => w.id === item.id) || WORD_DATABASE[0],
-      isReview: item.isReview
-    }));
+    return result.map(item => ({ word: WORD_DATABASE.find(w => w.id === item.id) || WORD_DATABASE[0], isReview: item.isReview }));
   }
 
   function speakWord(text) {
@@ -1152,16 +1234,12 @@
       document.getElementById('schedule-status-bar').style.display = 'flex';
       if (state.day <= 5) {
         document.getElementById('current-schedule').textContent = `📅 ${state.week}주차 - Day ${state.day}`;
-        if (state.week === 1) {
-          document.getElementById('schedule-desc').textContent = '오늘의 단어 10개 (신규 10)';
-        } else if (state.week <= 3) {
-          document.getElementById('schedule-desc').textContent = '오늘의 단어 10개 (신규 6 + 복습 4)';
-        } else {
-          document.getElementById('schedule-desc').textContent = '🔥 파워업 20단어 (신규 12 + 복습 8)';
-        }
+        if (state.week === 1) document.getElementById('schedule-desc').textContent = '오늘의 단어 10개 (신규 10)';
+        else if (state.week <= 3) document.getElementById('schedule-desc').textContent = '오늘의 단어 10개 (신규 6 + 복습 4)';
+        else document.getElementById('schedule-desc').textContent = '🔥 파워업 20단어 (신규 12 + 복습 8)';
       } else {
         document.getElementById('current-schedule').textContent = `🏆 ${state.week}주차 - 주말 보스전`;
-        document.getElementById('schedule-desc').textContent = '30문항 출제 · 통과 기준: 80점(24개) 이상';
+        document.getElementById('schedule-desc').textContent = '30문항 출제 · 통과 80점 이상';
       }
     } else {
       document.getElementById('schedule-status-bar').style.display = 'none';
@@ -1176,7 +1254,178 @@
     }
   }
 
-  // 스티커 도감 화면 (16주차 4개월 도감 지원)
+  // =========================================================================
+  // 5. ⚡ 동사 3단 변화 쇼트 게임 (오답 우선 복습 / 오답 없으면 필수·고난도 복습)
+  // =========================================================================
+  function prepareVerbRound() {
+    const state = getCurrentState();
+    const wrongIds = state.verbWrongIds || [];
+    const seenIds = state.verbSeenIds || [];
+
+    let selected = [];
+    const pickedIds = new Set();
+
+    if (wrongIds.length > 0) {
+      const shuffledWrong = [...wrongIds].sort(() => Math.random() - 0.5);
+      for (let id of shuffledWrong) {
+        if (selected.length >= 2) break;
+        const v = VERB_DATABASE.find(item => item.id === id);
+        if (v && !pickedIds.has(v.id)) {
+          selected.push({ verb: v, reviewType: 'wrong' });
+          pickedIds.add(v.id);
+        }
+      }
+    }
+
+    if (selected.length < 2) {
+      const hardVerbs = VERB_DATABASE.filter(v => v.hard && !pickedIds.has(v.id)).sort(() => Math.random() - 0.5);
+      for (let v of hardVerbs) {
+        if (selected.length >= 2) break;
+        selected.push({ verb: v, reviewType: 'hard' });
+        pickedIds.add(v.id);
+      }
+    }
+
+    const unseen = VERB_DATABASE.filter(v => !seenIds.includes(v.id) && !pickedIds.has(v.id)).sort(() => Math.random() - 0.5);
+    const fallback = VERB_DATABASE.filter(v => !pickedIds.has(v.id)).sort(() => Math.random() - 0.5);
+    const fillPool = [...unseen, ...fallback];
+
+    for (let v of fillPool) {
+      if (selected.length >= 5) break;
+      if (!pickedIds.has(v.id)) {
+        selected.push({ verb: v, reviewType: 'new' });
+        pickedIds.add(v.id);
+      }
+    }
+
+    currentVerbRoundList = selected;
+  }
+
+  function renderVerbGameLobby() {
+    updateHeaderAndBanner();
+    document.getElementById('footer-controls').style.display = 'none';
+    const state = getCurrentState();
+
+    if (currentVerbRoundList.length === 0) {
+      prepareVerbRound();
+    }
+
+    const totalCorrect = state.verbTotalCorrect || 0;
+    const nextHidden = HIDDEN_ITEMS.find(h => totalCorrect < h.reqCorrect);
+    let progressText = '';
+    let progressPct = 100;
+
+    if (nextHidden) {
+      const remain = nextHidden.reqCorrect - totalCorrect;
+      progressPct = Math.min(100, Math.round((totalCorrect / nextHidden.reqCorrect) * 100));
+      progressText = `다음 히든 아이템 ${nextHidden.icon} <strong>[${nextHidden.name}]</strong>까지<br><strong>${remain}개</strong> 남음! (누적 ${totalCorrect}/${nextHidden.reqCorrect})`;
+    } else {
+      progressText = `🎉 모든 히든 아이템을 해금했습니다!<br>(누적 정답 ${totalCorrect}개)`;
+    }
+
+    const cardsHtml = currentVerbRoundList.map((item, idx) => {
+      let badgeHtml = `<span class="badge badge-new">✨ 신규</span>`;
+      if (item.reviewType === 'wrong') badgeHtml = `<span class="badge badge-review">🔄 오답 복습</span>`;
+      else if (item.reviewType === 'hard') badgeHtml = `<span class="badge badge-hard">⭐ 필수 복습</span>`;
+
+      return `
+        <div class="word-card" style="flex-direction: column; align-items: stretch; gap: 8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-weight:800; font-size:1.05rem; color:#111827; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <span>${idx + 1}. ${item.verb.ko}</span>
+              ${badgeHtml}
+            </div>
+            <button class="sound-btn" style="width:38px; height:38px; font-size:1rem;" onclick="speakWord('${item.verb.tts || (item.verb.v1 + ', ' + item.verb.v2 + ', ' + item.verb.v3)}')" title="3단 변화 듣기">🔊</button>
+          </div>
+          <div class="verb-forms-row">
+            <div class="verb-form-pill"><span class="tense-label">현재 ${item.verb.p1 || ''}</span><span class="tense-word">${item.verb.v1}</span></div>
+            <div class="verb-form-pill"><span class="tense-label">과거 ${item.verb.p2 || ''}</span><span class="tense-word">${item.verb.v2}</span></div>
+            <div class="verb-form-pill"><span class="tense-label">과거분사 ${item.verb.p3 || ''}</span><span class="tense-word">${item.verb.v3}</span></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('main-view').innerHTML = `
+      <div class="verb-banner">
+        <div style="font-size: 1.25rem; font-weight: 900; margin-bottom: 6px;">⚡ 동사 3단 변화 쇼트 게임</div>
+        <div style="font-size: 0.88rem; opacity: 0.95;">
+          현재 · 과거 · 과거분사를 외우고 5문제에 도전하세요!<br>
+          첫 시도 정답 수만큼 ⭐ 지급 · <strong>5개 다 맞히면 2배(⭐10개)!</strong>
+        </div>
+        <div class="verb-progress-bar">
+          <div class="verb-progress-fill" style="width: ${progressPct}%;"></div>
+        </div>
+        <div style="font-size: 0.84rem;">${progressText}</div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; flex-wrap: wrap;">
+        <button class="btn btn-outline" style="padding: 10px 14px; font-size: 0.9rem;" onclick="prepareVerbRound(); renderVerbGameLobby();">🔄 다른 5개 뽑기</button>
+        <button class="btn btn-secondary" style="flex:1;" onclick="startVerbShortGame()">🎮 쇼트 게임 시작! (5문항)</button>
+      </div>
+
+      <div class="word-grid">${cardsHtml}</div>
+    `;
+  }
+
+  function startVerbShortGame() {
+    getReadyAudioContext();
+    const state = getCurrentState();
+    if (currentVerbRoundList.length === 0) prepareVerbRound();
+
+    currentVerbRoundList.forEach(item => {
+      if (!state.verbSeenIds.includes(item.verb.id)) {
+        state.verbSeenIds.push(item.verb.id);
+      }
+    });
+    saveGlobalData();
+
+    const questions = currentVerbRoundList.map(item => {
+      const askTarget = Math.random() < 0.5 ? 'v2' : 'v3';
+      return {
+        verb: item.verb,
+        reviewType: item.reviewType,
+        askTarget: askTarget,
+        answer: askTarget === 'v2' ? item.verb.v2 : item.verb.v3
+      };
+    }).sort(() => Math.random() - 0.5);
+
+    lastVerbMissedQuestions = [];
+    quizSession = {
+      mode: 'verb',
+      questions: questions,
+      currentIndex: 0,
+      score: 0,
+      comboCount: 0,
+      retriesLeft: 0,
+      usedAnyRetryInSession: false,
+      wrongIdsInThisQuiz: [],
+      wrongQuestionsInThisQuiz: []
+    };
+    renderQuizQuestion();
+  }
+
+  function startVerbRetryQuiz() {
+    getReadyAudioContext();
+    if (lastVerbMissedQuestions.length === 0) return;
+
+    quizSession = {
+      mode: 'verb_retry',
+      questions: [...lastVerbMissedQuestions],
+      currentIndex: 0,
+      score: 0,
+      comboCount: 0,
+      retriesLeft: 2,
+      usedAnyRetryInSession: false,
+      wrongIdsInThisQuiz: [],
+      wrongQuestionsInThisQuiz: []
+    };
+    renderQuizQuestion();
+  }
+
+  // =========================================================================
+  // 6. 스티커 도감 & 몬스터 상점
+  // =========================================================================
   function renderRewardsScreen() {
     updateHeaderAndBanner();
     document.getElementById('footer-controls').style.display = 'none';
@@ -1224,17 +1473,14 @@
         </div>
       </div>
 
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <h3 style="margin: 0; color: #1F2937;">✨ ${currentProfile}의 4개월(16주) 스티커 도감</h3>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 6px;">
+        <h3 style="margin: 0; color: #1F2937;">✨ ${currentProfile}의 스티커 도감</h3>
         <span style="font-size: 0.82rem; color: #6B7280;">100점 통과 시 전설 배지!</span>
       </div>
       <div class="sticker-grid">${stickersHtml}</div>
     `;
   }
 
-  // =========================================================================
-  // 🏪 몬스터 상점 화면 (간식 10종 / 꾸미기 10종 / 몬스터 염색 살롱)
-  // =========================================================================
   function renderShopScreen() {
     updateHeaderAndBanner();
     document.getElementById('footer-controls').style.display = 'none';
@@ -1246,12 +1492,11 @@
     const petLv = Math.floor((state.petExp || 0) / 50) + 1;
     const expRemain = 50 - ((state.petExp || 0) % 50);
 
-    // 1) 몬스터 색상 염색 섹션 (알에서 깨어난 이후부터 활성화)
     let colorSectionHtml = '';
     if (!monster.hatched) {
       colorSectionHtml = `
-        <div style="background:#FFFBEB; border:2px dashed #F59E0B; border-radius:16px; padding:16px; text-align:center; color:#92400E; font-weight:700;">
-          🥚 <strong>주말 시험을 1번 이상 통과해서 몬스터가 알에서 태어나면</strong><br>별 조각을 사용해 멋지게 몬스터 색깔을 바꿀 수 있어요!
+        <div style="background:#FFFBEB; border:2px dashed #F59E0B; border-radius:16px; padding:16px; text-align:center; color:#92400E; font-weight:700; line-height:1.55;">
+          🥚 주말 시험을 1번 이상 통과해서<br>몬스터가 알에서 태어나면<br>별 조각으로 색깔을 바꿀 수 있어요!
         </div>
       `;
     } else {
@@ -1278,7 +1523,30 @@
       `;
     }
 
-    // 2) 간식 코너 10종
+    const verbCorrect = state.verbTotalCorrect || 0;
+    const hiddenHtml = HIDDEN_ITEMS.map(item => {
+      const isUnlocked = verbCorrect >= item.reqCorrect;
+      const isEquipped = state.equippedItem === item.id;
+      let btnHtml = '';
+      if (!isUnlocked) {
+        btnHtml = `<button class="btn" style="width:100%; padding: 9px; font-size:0.82rem;" disabled>🔒 동사 ${verbCorrect}/${item.reqCorrect}</button>`;
+      } else if (isEquipped) {
+        btnHtml = `<button class="btn btn-outline" style="width:100%; padding: 9px; font-size:0.9rem;" onclick="toggleAccessory('${item.id}')">해제하기</button>`;
+      } else {
+        btnHtml = `<button class="btn btn-secondary" style="width:100%; padding: 9px; font-size:0.9rem;" onclick="toggleAccessory('${item.id}')">착용하기</button>`;
+      }
+      return `
+        <div class="shop-item-card hidden-card ${isEquipped ? 'equipped' : ''}" style="${!isUnlocked ? 'opacity:0.7;' : ''}">
+          <div>
+            <div class="shop-item-icon">${isUnlocked ? item.icon : '❓'}</div>
+            <div class="shop-item-name">${item.name} <span class="badge badge-hidden">히든</span></div>
+            <div class="shop-item-desc">${item.desc}</div>
+          </div>
+          ${btnHtml}
+        </div>
+      `;
+    }).join('');
+
     const foodsHtml = SHOP_FOODS.map(food => `
       <div class="shop-item-card">
         <div>
@@ -1292,18 +1560,13 @@
       </div>
     `).join('');
 
-    // 3) 꾸미기 아이템 10종
     const accHtml = SHOP_ACCESSORIES.map(acc => {
       const isOwned = (state.ownedItems || []).includes(acc.id);
       const isEquipped = state.equippedItem === acc.id;
       let btnHtml = '';
-      if (isEquipped) {
-        btnHtml = `<button class="btn btn-outline" style="width:100%; padding: 9px; font-size:0.9rem;" onclick="toggleAccessory('${acc.id}')">해제하기</button>`;
-      } else if (isOwned) {
-        btnHtml = `<button class="btn btn-secondary" style="width:100%; padding: 9px; font-size:0.9rem;" onclick="toggleAccessory('${acc.id}')">착용하기</button>`;
-      } else {
-        btnHtml = `<button class="btn" style="width:100%; padding: 9px; font-size:0.9rem;" onclick="buyAccessory('${acc.id}')">⭐ ${acc.cost}개 구매</button>`;
-      }
+      if (isEquipped) btnHtml = `<button class="btn btn-outline" style="width:100%; padding: 9px; font-size:0.9rem;" onclick="toggleAccessory('${acc.id}')">해제하기</button>`;
+      else if (isOwned) btnHtml = `<button class="btn btn-secondary" style="width:100%; padding: 9px; font-size:0.9rem;" onclick="toggleAccessory('${acc.id}')">착용하기</button>`;
+      else btnHtml = `<button class="btn" style="width:100%; padding: 9px; font-size:0.9rem;" onclick="buyAccessory('${acc.id}')">⭐ ${acc.cost}개 구매</button>`;
 
       return `
         <div class="shop-item-card ${isEquipped ? 'equipped' : ''}">
@@ -1323,28 +1586,34 @@
         <div class="pet-avatar-stage" id="pet-stage" onclick="pokeMonster()">
           <span>${accIcon}</span><span style="filter:${filterCss}; display:inline-block;">${monster.icon}</span>
         </div>
-        <div style="font-weight: 800; color: #312E81; font-size: 1.1rem;">${currentProfile}의 ${monster.name} (터치해 보세요!)</div>
+        <div style="font-weight: 800; color: #312E81; font-size: 1.08rem;">${currentProfile}의 ${monster.name}<br><span style="font-size:0.82rem; font-weight:600; color:#4F46E5;">(몬스터를 터치해 보세요!)</span></div>
         <div class="pet-stats-row">
-          <span class="pet-stat-pill">💕 애정도 Lv.${petLv} (다음 레벨까지 +${expRemain})</span>
-          <span class="pet-stat-pill" style="color:#B45309; background:#FFFBEB;">⭐ 보유 별조각: ${state.stars || 0}개</span>
+          <span class="pet-stat-pill">💕 애정도 Lv.${petLv} (다음 +${expRemain})</span>
+          <span class="pet-stat-pill" style="color:#B45309; background:#FFFBEB;">⭐ 보유: ${state.stars || 0}개</span>
         </div>
       </div>
 
       <div class="shop-section-title">
+        <span>✨ 동사 게임 히든 아이템 (3종)</span>
+        <span style="font-size:0.8rem; color:#BE185D; font-weight:700;">누적 정답으로 해금!</span>
+      </div>
+      <div class="shop-grid">${hiddenHtml}</div>
+
+      <div class="shop-section-title">
         <span>🎨 몬스터 컬러 염색 살롱</span>
-        <span style="font-size:0.8rem; color:#6B7280; font-weight:600;">바꿀 때마다 ⭐15개 사용</span>
+        <span style="font-size:0.8rem; color:#6B7280; font-weight:600;">염색 시 ⭐15개 사용</span>
       </div>
       ${colorSectionHtml}
 
       <div class="shop-section-title">
-        <span>🍓 냠냠 몬스터 간식 코너 (10종)</span>
+        <span>🍓 냠냠 몬스터 간식 (10종)</span>
         <span style="font-size:0.8rem; color:#6B7280; font-weight:600;">먹일 때마다 애정도 UP!</span>
       </div>
       <div class="shop-grid">${foodsHtml}</div>
 
       <div class="shop-section-title">
-        <span>👑 멋쟁이 꾸미기 아이템 (10종)</span>
-        <span style="font-size:0.8rem; color:#6B7280; font-weight:600;">구매 후 언제든 착용 가능</span>
+        <span>👑 멋쟁이 꾸미기 (10종)</span>
+        <span style="font-size:0.8rem; color:#6B7280; font-weight:600;">구매 후 언제든 착용</span>
       </div>
       <div class="shop-grid">${accHtml}</div>
     `;
@@ -1359,38 +1628,34 @@
     }
   }
 
-  // 몬스터 터치 시 팝업 사운드 & 대사 반응 (꼬마 드래곤 이상에서도 100% 작동)
   function pokeMonster() {
     playSFX('poke');
     const unlockedCount = getUnlockedBadgeCount();
     const monster = getMonsterIcon(unlockedCount);
     const msgs = [
       `크아앙! 나는 멋진 ${monster.name}이야! 🔥`,
-      `간지러워~ 오늘 영단어 퀘스트는 다 깼어? 😆`,
-      `맛있는 간식이랑 멋진 아이템 사줘서 고마워! 💕`,
-      `우리 같이 16주차 명예의 전당까지 가보자! 🏆`
+      `간지러워~ 동사 게임 깨서<br>히든 아이템 얻어줘! ⚡`,
+      `맛있는 간식이랑 멋진 아이템<br>사줘서 고마워! 💕`,
+      `우리 같이 16주차<br>명예의 전당까지 가보자! 🏆`
     ];
     petBubbleMessage = msgs[Math.floor(Math.random() * msgs.length)];
     const bubbleEl = document.getElementById('pet-bubble');
-    if (bubbleEl) bubbleEl.textContent = petBubbleMessage;
+    if (bubbleEl) bubbleEl.innerHTML = petBubbleMessage;
     triggerMonsterBounceOnly();
   }
 
-  // 몬스터 색상 변경 함수 (바꿀 때마다 별 소모)
   function changeMonsterColor(colorId) {
     const state = getCurrentState();
     const colorObj = MONSTER_COLORS.find(c => c.id === colorId);
     if (!colorObj) return;
-
     if ((state.stars || 0) < colorObj.cost) {
       playSFX('wrong');
       alert(`별 조각이 부족해요! (염색 비용: ⭐${colorObj.cost}개 / 현재 보유: ⭐${state.stars || 0}개)`);
       return;
     }
-
     state.stars -= colorObj.cost;
     state.monsterColor = colorId;
-    petBubbleMessage = `우와! [${colorObj.name}] 색깔로 변신했어! 어때, 신비롭지? 🌈`;
+    petBubbleMessage = `우와! [${colorObj.name}] 색깔로 변신했어!<br>어때, 신비롭지? 🌈`;
     playSFX('color');
     saveGlobalData();
     renderShopScreen();
@@ -1401,13 +1666,11 @@
     const state = getCurrentState();
     const food = SHOP_FOODS.find(f => f.id === foodId);
     if (!food) return;
-
     if ((state.stars || 0) < food.cost) {
       playSFX('wrong');
-      alert(`별 조각이 부족해요! (현재 ⭐${state.stars || 0}개)\n일일 퀘스트를 완료해서 별 조각을 모아보세요!`);
+      alert(`별 조각이 부족해요! (현재 ⭐${state.stars || 0}개)`);
       return;
     }
-
     state.stars -= food.cost;
     state.petExp = (state.petExp || 0) + food.exp;
     petBubbleMessage = food.msg;
@@ -1421,18 +1684,16 @@
     const state = getCurrentState();
     const acc = SHOP_ACCESSORIES.find(a => a.id === accId);
     if (!acc) return;
-
     if ((state.stars || 0) < acc.cost) {
       playSFX('wrong');
       alert(`별 조각이 부족해요! (현재 ⭐${state.stars || 0}개)`);
       return;
     }
-
     state.stars -= acc.cost;
     if (!state.ownedItems) state.ownedItems = [];
     state.ownedItems.push(acc.id);
     state.equippedItem = acc.id;
-    petBubbleMessage = `우와! [${acc.name}] 정말 마음에 들어! 멋지지? ✨`;
+    petBubbleMessage = `우와! [${acc.name}] 정말 마음에 들어!<br>멋지지? ✨`;
     playSFX('fanfare');
     saveGlobalData();
     renderShopScreen();
@@ -1441,13 +1702,14 @@
 
   function toggleAccessory(accId) {
     const state = getCurrentState();
+    const allAcc = [...SHOP_ACCESSORIES, ...HIDDEN_ITEMS];
     if (state.equippedItem === accId) {
       state.equippedItem = null;
       petBubbleMessage = `아이템을 벗었어! 시원하네~ 😊`;
     } else {
       state.equippedItem = accId;
-      const acc = SHOP_ACCESSORIES.find(a => a.id === accId);
-      petBubbleMessage = `[${acc.name}] 장착 완료! 어때, 잘 어울려? 😎`;
+      const acc = allAcc.find(a => a.id === accId);
+      petBubbleMessage = `[${acc ? acc.name : '아이템'}] 장착 완료!<br>어때, 잘 어울려? 😎`;
     }
     playSFX('correct');
     saveGlobalData();
@@ -1465,8 +1727,12 @@
         <div style="text-align: center; padding: 24px 10px;">
           <div style="font-size: 3.5rem; margin-bottom: 10px;">📝</div>
           <h2 style="margin-bottom: 10px;">${state.week}주차 주말 보스전!</h2>
-          <p style="color: #4B5563; line-height: 1.6; margin-bottom: 24px;">이번 주 배운 단어 ${totalWeekWordsCount}개 중 <strong>30문제</strong>가 무작위 출제됩니다.<br><span style="color: var(--primary); font-weight: 700;">80%(24개) 이상 통과 시 칭찬 배지 & ⭐20개 획득!</span><br>100점을 맞으면 전설의 퍼펙트 배지로 변합니다!</p>
-          <button class="btn" style="font-size: 1.15rem; padding: 16px 32px;" onclick="startWeekendExam()">🚀 주말 보스전 시작 (30문항)</button>
+          <p style="color: #4B5563; line-height: 1.65; margin-bottom: 24px;">
+            이번 주 배운 단어 ${totalWeekWordsCount}개 중 <strong>30문제</strong>가 출제됩니다.<br>
+            <span style="color: var(--primary); font-weight: 700;">80%(24개) 이상 통과 시 칭찬 배지 & ⭐20개!</span><br>
+            100점을 맞으면 전설의 퍼펙트 배지로 변합니다!
+          </p>
+          <button class="btn" style="font-size: 1.1rem; padding: 16px 28px; width:100%; max-width:340px;" onclick="startWeekendExam()">🚀 주말 보스전 시작 (30문항)</button>
         </div>
       `;
       return;
@@ -1485,21 +1751,31 @@
     `).join('');
 
     document.getElementById('main-view').innerHTML = `
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <span style="font-weight: 700; color: #374151;">🔊 한 번에 다 맞히면 보너스 ⭐+5개 추가 지급! (총 ⭐15개)</span>
-        <button class="btn btn-secondary" onclick="startDailyPractice()">✍️ 일일 퀘스트 시작 (${todayWords.length}문항)</button>
+      <div class="daily-guide-box">
+        🔊 스피커를 눌러 단어를 모두 외운 뒤<br>
+        맨 아래 <strong>일일 퀘스트</strong>에 도전해 보세요!<br>
+        <span style="font-size:0.82rem; color:#4F46E5;">(맞힌 개수만큼 ⭐ 지급 · 한 번에 다 맞히면 2배 보상!)</span>
       </div>
       <div class="word-grid">${cardsHtml}</div>
+      <div class="bottom-quest-cta">
+        <button class="btn btn-secondary" style="width: 100%; padding: 16px; font-size: 1.1rem;" onclick="startDailyPractice()">
+          ✍️ 일일 퀘스트 시작 (${todayWords.length}문항)
+        </button>
+      </div>
     `;
   }
 
   // =========================================================================
-  // 4. 퀴즈 엔진 & 올클리어 보너스(+5⭐) 시스템
+  // 7. 통합 퀴즈 엔진
   // =========================================================================
   function startDailyPractice() {
     getReadyAudioContext();
     const todayWords = getWordsForDay(getCurrentState().week, getCurrentState().day).map(i => i.word);
-    quizSession = { mode: 'daily', questions: todayWords.map(w => createQuestionObject(w)), currentIndex: 0, score: 0, comboCount: 0, wrongIdsInThisQuiz: [] };
+    quizSession = {
+      mode: 'daily', questions: todayWords.map(w => createQuestionObject(w)),
+      currentIndex: 0, score: 0, comboCount: 0,
+      retriesLeft: 2, usedAnyRetryInSession: false, wrongIdsInThisQuiz: [], wrongQuestionsInThisQuiz: []
+    };
     renderQuizQuestion();
   }
 
@@ -1508,7 +1784,11 @@
     let weekWords = [];
     for (let d = 1; d <= 5; d++) getWordsForDay(getCurrentState().week, d).forEach(item => weekWords.push(item.word));
     const selected30 = weekWords.sort(() => Math.random() - 0.5).slice(0, 30);
-    quizSession = { mode: 'weekend', questions: selected30.map(w => createQuestionObject(w)), currentIndex: 0, score: 0, comboCount: 0, wrongIdsInThisQuiz: [] };
+    quizSession = {
+      mode: 'weekend', questions: selected30.map(w => createQuestionObject(w)),
+      currentIndex: 0, score: 0, comboCount: 0,
+      retriesLeft: 0, usedAnyRetryInSession: false, wrongIdsInThisQuiz: [], wrongQuestionsInThisQuiz: []
+    };
     renderQuizQuestion();
   }
 
@@ -1516,13 +1796,18 @@
     getReadyAudioContext();
     currentTab = 'study';
     document.getElementById('tab-study').classList.add('active');
+    document.getElementById('tab-verb').classList.remove('active');
     document.getElementById('tab-rewards').classList.remove('active');
     document.getElementById('tab-shop').classList.remove('active');
 
     const state = getCurrentState();
     const wrongWords = state.wrongWordIds.map(id => WORD_DATABASE.find(w => w.id === id)).filter(Boolean);
     if (wrongWords.length === 0) return;
-    quizSession = { mode: 'wrong', questions: wrongWords.map(w => createQuestionObject(w)), currentIndex: 0, score: 0, comboCount: 0, wrongIdsInThisQuiz: [] };
+    quizSession = {
+      mode: 'wrong', questions: wrongWords.map(w => createQuestionObject(w)),
+      currentIndex: 0, score: 0, comboCount: 0,
+      retriesLeft: 2, usedAnyRetryInSession: false, wrongIdsInThisQuiz: [], wrongQuestionsInThisQuiz: []
+    };
     renderQuizQuestion();
   }
 
@@ -1536,9 +1821,41 @@
   function renderQuizQuestion() {
     document.getElementById('footer-controls').style.display = 'none';
     const q = quizSession.questions[quizSession.currentIndex];
-    
-    let promptHtml = ''; let interactionHtml = '';
-    if (q.type === 'listen') {
+    const showRetryBadge = (quizSession.mode === 'daily' || quizSession.mode === 'wrong' || quizSession.mode === 'verb_retry');
+    const retryHtml = showRetryBadge
+      ? `<div class="retry-hearts" id="retry-hearts-display">❤️ 오답 재도전 기회: ${quizSession.retriesLeft}번</div>`
+      : '';
+
+    let promptHtml = '';
+    let interactionHtml = '';
+    let exitAction = (quizSession.mode === 'verb' || quizSession.mode === 'verb_retry') ? "renderVerbGameLobby()" : "renderMainScreen()";
+
+    if (quizSession.mode === 'verb' || quizSession.mode === 'verb_retry') {
+      const v = q.verb;
+      const isAskV2 = q.askTarget === 'v2';
+      let reviewBadge = '';
+      if (quizSession.mode === 'verb_retry') reviewBadge = '<span class="badge badge-review">🔁 다시 풀기</span>';
+      else if (q.reviewType === 'wrong') reviewBadge = '<span class="badge badge-review">🔄 오답 복습</span>';
+      else if (q.reviewType === 'hard') reviewBadge = '<span class="badge badge-hard">⭐ 필수 복습</span>';
+
+      promptHtml = `
+        <div style="font-size: 1.3rem; color: #374151; display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap;">
+          <span>뜻: <strong>${v.ko}</strong></span> ${reviewBadge}
+        </div>
+        <div class="verb-forms-row" style="max-width: 440px;">
+          <div class="verb-form-pill"><span class="tense-label">현재</span><span class="tense-word">${v.v1}</span></div>
+          <div class="verb-form-pill ${isAskV2 ? 'blank-box' : ''}"><span class="tense-label">과거</span><span class="tense-word">${isAskV2 ? '???' : v.v2}</span></div>
+          <div class="verb-form-pill ${!isAskV2 ? 'blank-box' : ''}"><span class="tense-label">과거분사</span><span class="tense-word">${!isAskV2 ? '???' : v.v3}</span></div>
+        </div>
+        <button class="sound-btn" style="width:42px; height:42px; font-size:1.1rem;" onclick="speakWord('${v.v1}')" title="현재형 발음 듣기">🔊</button>
+      `;
+      interactionHtml = `
+        <div class="spell-input-group">
+          <input type="text" id="spell-input" class="spell-input" placeholder="${isAskV2 ? '과거형' : '과거분사'} 철자 입력" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" onkeydown="if(event.key==='Enter') submitSpellAnswer()" />
+          <button class="btn" onclick="submitSpellAnswer()">제출</button>
+        </div>
+      `;
+    } else if (q.type === 'listen') {
       promptHtml = `<button class="sound-btn" style="width: 80px; height: 80px; font-size: 2.2rem; margin: 10px auto;" onclick="speakWord('${q.word.en}')">🔊</button>`;
       interactionHtml = `<div class="options-grid">${q.options.map(o => `<button class="option-btn" onclick="submitAnswer('${o}')">${o}</button>`).join('')}</div>`;
       setTimeout(() => speakWord(q.word.en), 200);
@@ -1553,68 +1870,136 @@
     document.getElementById('main-view').innerHTML = `
       <div class="quiz-box">
         <div id="combo-display" class="combo-overlay"></div>
-        <div style="font-weight:700; color:#6B7280; margin-bottom:8px;">문제 ${quizSession.currentIndex + 1} / ${quizSession.questions.length}</div>
+        <div style="font-weight:700; color:#6B7280; margin-bottom:6px;">문제 ${quizSession.currentIndex + 1} / ${quizSession.questions.length}</div>
+        ${retryHtml}
         <div class="quiz-prompt">${promptHtml}</div>
         <div id="quiz-interaction">${interactionHtml}</div>
         <div id="quiz-feedback"></div>
         <div style="margin-top: 24px;">
-          <button class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;" onclick="renderMainScreen()">나가기</button>
+          <button class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;" onclick="${exitAction}">나가기</button>
         </div>
       </div>
     `;
-    if (q.type === 'spell') setTimeout(() => document.getElementById('spell-input')?.focus(), 100);
+    if (quizSession.mode === 'verb' || quizSession.mode === 'verb_retry' || q.type === 'spell') {
+      setTimeout(() => document.getElementById('spell-input')?.focus(), 100);
+    }
   }
 
-  function submitSpellAnswer() { const val = document.getElementById('spell-input')?.value.trim(); if (val) submitAnswer(val); }
+  function submitSpellAnswer() {
+    const val = document.getElementById('spell-input')?.value.trim();
+    if (val) submitAnswer(val);
+  }
 
   function submitAnswer(userAnswer) {
     const state = getCurrentState();
     const q = quizSession.questions[quizSession.currentIndex];
-    const isCorrect = q.type === 'spell' ? userAnswer.toLowerCase() === q.word.en.toLowerCase() : userAnswer === q.word.ko;
 
-    document.getElementById('quiz-interaction').style.pointerEvents = 'none';
+    let isCorrect = false;
+    let correctText = '';
+
+    if (quizSession.mode === 'verb' || quizSession.mode === 'verb_retry') {
+      isCorrect = userAnswer.toLowerCase() === q.answer.toLowerCase();
+      correctText = `${q.verb.v1} - ${q.verb.v2} - ${q.verb.v3}`;
+    } else {
+      isCorrect = q.type === 'spell' ? userAnswer.toLowerCase() === q.word.en.toLowerCase() : userAnswer === q.word.ko;
+      correctText = `${q.word.en} (${q.word.ko})`;
+    }
+
     const feedbackEl = document.getElementById('quiz-feedback');
     const comboEl = document.getElementById('combo-display');
 
     if (isCorrect) {
+      document.getElementById('quiz-interaction').style.pointerEvents = 'none';
       playSFX('correct');
       quizSession.score++;
       quizSession.comboCount++;
-      feedbackEl.innerHTML = `<div class="feedback-msg feedback-correct">⭕ 정답입니다! (${q.word.en})</div>`;
-      
+      feedbackEl.innerHTML = `<div class="feedback-msg feedback-correct">⭕ 정답입니다!<br>(${correctText})</div>`;
+
       if (quizSession.comboCount >= 2) {
         comboEl.innerHTML = `<div class="combo-text">🔥 ${quizSession.comboCount} COMBO!</div>`;
         comboEl.style.animation = 'none';
         void comboEl.offsetWidth;
-        comboEl.style.animation = 'comboPop 1.5s forwards';
+        comboEl.style.animation = 'comboPop 1.4s forwards';
       }
 
-      if (quizSession.mode === 'wrong') { state.wrongWordIds = state.wrongWordIds.filter(id => id !== q.word.id); saveGlobalData(); }
+      if (quizSession.mode === 'wrong') {
+        state.wrongWordIds = state.wrongWordIds.filter(id => id !== q.word.id);
+        saveGlobalData();
+      } else if (quizSession.mode === 'verb') {
+        state.verbWrongIds = (state.verbWrongIds || []).filter(id => id !== q.verb.id);
+        saveGlobalData();
+      }
+
+      setTimeout(goToNextQuestion, 1100);
     } else {
       playSFX('wrong');
       quizSession.comboCount = 0;
+      quizSession.usedAnyRetryInSession = true;
       comboEl.style.animation = 'none';
-      feedbackEl.innerHTML = `<div class="feedback-msg feedback-wrong">❌ 오답! 정답: <strong>${q.word.en} (${q.word.ko})</strong></div>`;
-      if (!state.wrongWordIds.includes(q.word.id)) { state.wrongWordIds.push(q.word.id); saveGlobalData(); }
-      if (!quizSession.wrongIdsInThisQuiz.includes(q.word.id)) { quizSession.wrongIdsInThisQuiz.push(q.word.id); }
-    }
 
-    setTimeout(() => {
-      quizSession.currentIndex++;
-      if (quizSession.currentIndex < quizSession.questions.length) renderQuizQuestion();
-      else renderQuizResult();
-    }, 1250);
+      if (quizSession.mode === 'verb') {
+        document.getElementById('quiz-interaction').style.pointerEvents = 'none';
+        feedbackEl.innerHTML = `<div class="feedback-msg feedback-wrong">❌ 오답! 다음 문제로 넘어갑니다.</div>`;
+
+        if (!state.verbWrongIds.includes(q.verb.id)) {
+          state.verbWrongIds.push(q.verb.id);
+          saveGlobalData();
+        }
+        quizSession.wrongQuestionsInThisQuiz.push(q);
+        setTimeout(goToNextQuestion, 900);
+        return;
+      }
+
+      if (quizSession.retriesLeft > 0) {
+        quizSession.retriesLeft--;
+        const heartsEl = document.getElementById('retry-hearts-display');
+        if (heartsEl) heartsEl.textContent = `❤️ 오답 재도전 기회: ${quizSession.retriesLeft}번`;
+
+        feedbackEl.innerHTML = `<div class="feedback-msg feedback-retry">💦 아쉽네요! 다시 한 번 풀어보세요!<br>(남은 기회: ${quizSession.retriesLeft}번)</div>`;
+        const inputEl = document.getElementById('spell-input');
+        if (inputEl) { inputEl.value = ''; inputEl.focus(); }
+      } else {
+        document.getElementById('quiz-interaction').style.pointerEvents = 'none';
+        feedbackEl.innerHTML = `<div class="feedback-msg feedback-wrong">❌ 기회를 다 썼어요!<br>정답: <strong>${correctText}</strong></div>`;
+
+        if (quizSession.mode === 'verb_retry') {
+          if (!state.verbWrongIds.includes(q.verb.id)) {
+            state.verbWrongIds.push(q.verb.id);
+            saveGlobalData();
+          }
+          quizSession.wrongQuestionsInThisQuiz.push(q);
+        } else {
+          if (!state.wrongWordIds.includes(q.word.id)) {
+            state.wrongWordIds.push(q.word.id);
+            saveGlobalData();
+          }
+          if (!quizSession.wrongIdsInThisQuiz.includes(q.word.id)) {
+            quizSession.wrongIdsInThisQuiz.push(q.word.id);
+          }
+        }
+        setTimeout(goToNextQuestion, 1450);
+      }
+    }
   }
 
-  // [수정 완료] 일일 테스트 한 번에 다 맞히면 +5개 보너스 지급!
+  function goToNextQuestion() {
+    quizSession.currentIndex++;
+    if (quizSession.currentIndex < quizSession.questions.length) {
+      quizSession.retriesLeft = (quizSession.mode === 'weekend' || quizSession.mode === 'verb') ? 0 : 2;
+      renderQuizQuestion();
+    } else {
+      renderQuizResult();
+    }
+  }
+
   function renderQuizResult() {
     const state = getCurrentState();
     const total = quizSession.questions.length;
     const score = quizSession.score;
     const percent = Math.round((score / total) * 100);
-    const isAllCorrectInOneGo = (score === total && quizSession.wrongIdsInThisQuiz.length === 0);
+    const isOneShotPerfect = (score === total && !quizSession.usedAnyRetryInSession);
 
-    let html = `<div class="quiz-box"><h2 style="font-size: 1.8rem; color: var(--primary);">결과: ${score} / ${total}개 정답 (${percent}점)</h2>`;
+    let html = `<div class="quiz-box"><h2 style="font-size: 1.65rem; color: var(--primary);">결과: ${score} / ${total}개 정답 (${percent}점)</h2>`;
 
     if (quizSession.mode === 'weekend') {
       const passed = percent >= 80;
@@ -1626,10 +2011,7 @@
         bestPercent: prevRec ? Math.max(prevRec.bestPercent, percent) : percent,
         date: new Date().toLocaleDateString('ko-KR')
       };
-      
-      if (isPerfect && !state.perfectWeeks.includes(state.week)) {
-        state.perfectWeeks.push(state.week);
-      }
+      if (isPerfect && !state.perfectWeeks.includes(state.week)) state.perfectWeeks.push(state.week);
 
       if (passed) {
         state.stars = (state.stars || 0) + 20;
@@ -1639,61 +2021,131 @@
         html += `
           <div class="new-badge-celebration">
             <div style="font-size: 4rem;">${isPerfect ? '👑' : '🏅'}</div>
-            <div style="font-size: 1.3rem; font-weight: 900;">${isPerfect ? '전설의 퍼펙트 클리어!' : '주말 보스전 통과!'}</div>
-            <div style="font-size: 0.95rem; margin-top:6px; color:#92400E;">칭찬 배지 & 보너스 별조각 ⭐20개 획득!</div>
+            <div style="font-size: 1.25rem; font-weight: 900;">${isPerfect ? '전설의 퍼펙트 클리어!' : '주말 보스전 통과!'}</div>
+            <div style="font-size: 0.92rem; margin-top:6px; color:#92400E;">칭찬 배지 & 보너스 별조각 ⭐20개 획득!</div>
           </div>
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            <button class="btn" onclick="switchTab('rewards')">🏅 스티커 도감 보기</button>
+            <button class="btn" onclick="switchTab('rewards')">🏅 스티커 도감</button>
             <button class="btn btn-warning" onclick="switchTab('shop')">🏪 상점 가기</button>
           </div>
         `;
       } else {
         saveGlobalData();
-        html += `<p>80점(24개) 이상이어야 통과합니다. 다시 도전해 보세요!</p><button class="btn" onclick="startWeekendExam()">🔄 재도전</button>`;
+        html += `<p style="line-height:1.5;">80점(24개) 이상이어야 통과합니다.<br>다시 도전해 보세요!</p><button class="btn" onclick="startWeekendExam()">🔄 재도전</button>`;
       }
-    } else if (quizSession.mode === 'daily') {
-      const baseStars = 10;
-      const bonusStars = isAllCorrectInOneGo ? 5 : 0;
-      const totalEarned = baseStars + bonusStars;
-      state.stars = (state.stars || 0) + totalEarned;
+    } else if (quizSession.mode === 'verb') {
+      const prevVerbCorrect = state.verbTotalCorrect || 0;
+      const newVerbCorrect = prevVerbCorrect + score;
+      state.verbTotalCorrect = newVerbCorrect;
+
+      const earnedStars = isOneShotPerfect ? (score * 2) : score;
+      state.stars = (state.stars || 0) + earnedStars;
       saveGlobalData();
+
+      const newlyUnlocked = HIDDEN_ITEMS.filter(h => prevVerbCorrect < h.reqCorrect && newVerbCorrect >= h.reqCorrect);
+      lastVerbMissedQuestions = [...quizSession.wrongQuestionsInThisQuiz];
+
       playSFX('fanfare');
-      if (isAllCorrectInOneGo) fireConfetti();
+      if (isOneShotPerfect || newlyUnlocked.length > 0) fireConfetti();
+
+      let hiddenAlertHtml = '';
+      if (newlyUnlocked.length > 0) {
+        hiddenAlertHtml = newlyUnlocked.map(h => `
+          <div class="new-badge-celebration" style="border-color:#EC4899; background:linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%);">
+            <div style="font-size:0.9rem; font-weight:900; color:#BE185D;">🎊 히든 아이템 해금!!</div>
+            <div style="font-size:3.5rem; margin:6px 0;">${h.icon}</div>
+            <div style="font-size:1.2rem; font-weight:900; color:#831843;">[${h.name}] 획득!</div>
+            <div style="font-size:0.85rem; color:#9D174D; margin-top:4px;">몬스터 상점에서 바로 착용할 수 있어요!</div>
+          </div>
+        `).join('');
+      }
+
+      let wrongListHtml = '';
+      if (lastVerbMissedQuestions.length > 0) {
+        const itemsHtml = lastVerbMissedQuestions.map(q => `
+          <div class="wrong-review-item">
+            <div style="font-weight:800; color:#991B1B; font-size:0.95rem;">
+              ❌ ${q.verb.ko} (${q.askTarget === 'v2' ? '과거형' : '과거분사'} 오답)
+            </div>
+            <div style="font-weight:800; color:#1E1B4B; font-size:1rem;">
+              👉 정답: ${q.verb.v1} - ${q.verb.v2} - ${q.verb.v3}
+            </div>
+          </div>
+        `).join('');
+
+        wrongListHtml = `
+          <div class="wrong-review-box">
+            <div class="wrong-review-title">📝 틀린 동사 & 정답 확인 (${lastVerbMissedQuestions.length}개)</div>
+            ${itemsHtml}
+          </div>
+        `;
+      }
+
+      html += `
+        ${hiddenAlertHtml}
+        <div class="daily-reward-celebration">
+          <div style="font-size: 3rem;">${isOneShotPerfect ? '🌟' : '⭐'}</div>
+          <div style="font-size: 1.2rem; font-weight: 900; color:#065F46;">
+            ${isOneShotPerfect ? '🎉 첫 시도에 5문제 올클리어!<br>2배 보상 달성!' : `첫 시도 ${score} / ${total}개 정답!`}
+          </div>
+          <div style="font-size: 1rem; font-weight: 800; margin-top: 6px; color:#047857;">
+            ${isOneShotPerfect
+              ? `맞힌 ${score}개 × 2배 = <strong>총 ⭐${earnedStars}개 획득!</strong>`
+              : `첫 시도 정답 수만큼 <strong>⭐${earnedStars}개 획득!</strong>`}
+          </div>
+          <div style="font-size: 0.85rem; color: #065F46; margin-top: 6px;">동사 누적 정답: ${newVerbCorrect}개</div>
+        </div>
+        ${wrongListHtml}
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+          ${lastVerbMissedQuestions.length > 0
+            ? `<button class="btn btn-danger" onclick="startVerbRetryQuiz()">🔁 틀린 문제 다시 풀기 (${lastVerbMissedQuestions.length}문항)</button>`
+            : ''}
+          <button class="btn" onclick="prepareVerbRound(); renderVerbGameLobby();">⚡ 다음 5문제 도전</button>
+          <button class="btn btn-warning" onclick="switchTab('shop')">🏪 상점</button>
+        </div>
+      `;
+    } else if (quizSession.mode === 'verb_retry') {
+      lastVerbMissedQuestions = [...quizSession.wrongQuestionsInThisQuiz];
+      playSFX('fanfare');
+      if (lastVerbMissedQuestions.length === 0) fireConfetti();
 
       html += `
         <div class="daily-reward-celebration">
-          <div style="font-size: 3rem;">${isAllCorrectInOneGo ? '🌟' : '⭐'}</div>
-          <div style="font-size: 1.25rem; font-weight: 900; color:#065F46;">
-            ${isAllCorrectInOneGo ? '🎉 한 번에 올클리어 달성! (+5 보너스!)' : '일일 퀘스트 완료!'}
-          </div>
-          <div style="font-size: 1.05rem; font-weight: 800; margin-top: 6px; color:#047857;">
-            ${isAllCorrectInOneGo
-              ? `기본 ⭐10개 + 올클리어 보너스 ⭐5개 = <strong>총 ⭐15개 획득!</strong>`
-              : `기본 보상 <strong>⭐10개 획득!</strong> (틀린 문제를 복습해 보세요!)`}
+          <div style="font-size: 3rem;">${lastVerbMissedQuestions.length === 0 ? '🎊' : '💪'}</div>
+          <div style="font-size: 1.2rem; font-weight: 900; color:#065F46;">
+            ${lastVerbMissedQuestions.length === 0 ? '틀렸던 동사를 모두 정복했어요!' : `다시 풀기 완료! (${score}/${total})`}
           </div>
         </div>
-        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-          <button class="btn" onclick="renderMainScreen()">📖 단어장으로</button>
-          ${state.wrongWordIds.length > 0 ? `<button class="btn btn-danger" onclick="startWrongNoteQuiz()">🚨 오답 바로 복습하기</button>` : ''}
-          <button class="btn btn-warning" onclick="switchTab('shop')">🏪 몬스터 상점 가기</button>
+        <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+          ${lastVerbMissedQuestions.length > 0
+            ? `<button class="btn btn-danger" onclick="startVerbRetryQuiz()">🔁 남은 오답 다시 풀기 (${lastVerbMissedQuestions.length}문항)</button>`
+            : ''}
+          <button class="btn" onclick="prepareVerbRound(); renderVerbGameLobby();">⚡ 새 5문제 도전</button>
         </div>
       `;
     } else {
-      // 오답 노트 모드
-      const earnedStars = 5;
+      const earnedStars = isOneShotPerfect ? (score * 2) : score;
       state.stars = (state.stars || 0) + earnedStars;
       saveGlobalData();
       playSFX('fanfare');
+      if (isOneShotPerfect) fireConfetti();
 
       html += `
         <div class="daily-reward-celebration">
-          <div style="font-size: 3rem;">⭐</div>
-          <div style="font-size: 1.2rem; font-weight: 800;">오답 복습 완료! 별조각 ${earnedStars}개 획득!</div>
+          <div style="font-size: 3rem;">${isOneShotPerfect ? '🌟' : '⭐'}</div>
+          <div style="font-size: 1.2rem; font-weight: 900; color:#065F46;">
+            ${isOneShotPerfect ? '🎉 한 번에 올클리어!<br>2배 보상 달성!' : '퀘스트 완료!'}
+          </div>
+          <div style="font-size: 1rem; font-weight: 800; margin-top: 6px; color:#047857;">
+            ${isOneShotPerfect
+              ? `맞힌 ${score}개 × 2배 = <strong>총 ⭐${earnedStars}개 획득!</strong>`
+              : `맞힌 개수만큼 <strong>⭐${earnedStars}개 획득!</strong>`}
+          </div>
         </div>
         <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
           <button class="btn" onclick="renderMainScreen()">📖 단어장으로</button>
-          ${state.wrongWordIds.length > 0 ? `<button class="btn btn-danger" onclick="startWrongNoteQuiz()">🔁 남은 오답(${state.wrongWordIds.length}개) 마저 풀기</button>` : ''}
-          <button class="btn btn-warning" onclick="switchTab('shop')">🏪 몬스터 상점 가기</button>
+          ${state.wrongWordIds.length > 0 ? `<button class="btn btn-danger" onclick="startWrongNoteQuiz()">🚨 오답 바로 복습</button>` : ''}
+          <button class="btn btn-warning" onclick="switchTab('shop')">🏪 몬스터 상점</button>
         </div>
       `;
     }
@@ -1703,7 +2155,7 @@
   }
 
   // =========================================================================
-  // 5. 날짜 이동 (16주차 / 4개월 완주 지원)
+  // 8. 날짜 이동
   // =========================================================================
   function nextSchedule() {
     const state = getCurrentState();
@@ -1716,8 +2168,7 @@
     if (state.day < 6) {
       state.day++;
     } else {
-      const maxSupportedWeeks = 16; // 4개월 과정
-      if (state.week >= maxSupportedWeeks) {
+      if (state.week >= 16) {
         alert(`🎉 축하합니다! 4개월(16주차) 대장정을 모두 완주했습니다!`);
         return;
       }
